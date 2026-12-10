@@ -128,7 +128,7 @@ function populateSelects() {
 
   // Methods
   const methodOptions = REMESA_CONFIG.incomingMethods
-    .map((m) => `<option value="${m.id}">${m.name} (${m.badge})</option>`)
+    .map((m) => `<option value="${m.id}">${m.name} · 5%</option>`)
     .join("");
   els.calcMethod.innerHTML = methodOptions;
   els.orderMethod.innerHTML = methodOptions;

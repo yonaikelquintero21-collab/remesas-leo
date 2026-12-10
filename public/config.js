@@ -20,27 +20,27 @@ export const REMESA_CONFIG = {
   incomingMethods: [
     {
       id: "zelle",
-      name: "Zelle (Estados Unidos)",
+      name: "Zelle (EE. UU.)",
       feePercent: 5,
       feeFixed: 0,
       instructions: "Te compartimos el titular y correo Zelle verificado al confirmar tu orden.",
-      badge: "5% · Inmediato"
+      badge: "Inmediato"
     },
     {
       id: "bank_us",
-      name: "Transferencia Bancaria EE. UU. (ACH / Wire)",
+      name: "Transferencia EE. UU. (ACH)",
       feePercent: 5,
       feeFixed: 0,
       instructions: "Disponible para transferencias locales e internacionales en dólares.",
-      badge: "5% comisión"
+      badge: "EE. UU."
     },
     {
       id: "bizum_sepa",
-      name: "Bizum / Transferencia SEPA (España)",
+      name: "Bizum / SEPA (España)",
       feePercent: 5,
       feeFixed: 0,
       instructions: "Recepción ágil desde cualquier banco en España vía Bizum o IBAN SEPA.",
-      badge: "5% · España"
+      badge: "España"
     },
     {
       id: "interac",
@@ -48,31 +48,31 @@ export const REMESA_CONFIG = {
       feePercent: 5,
       feeFixed: 0,
       instructions: "Envío directo desde tu banca canadiense por Interac e-Transfer.",
-      badge: "5% · Canadá"
+      badge: "Canadá"
     },
     {
       id: "spei_mx",
-      name: "Transferencia SPEI (México)",
+      name: "SPEI (México)",
       feePercent: 5,
       feeFixed: 0,
       instructions: "Acreditación rápida desde cualquier banco mexicano mediante CLABE SPEI.",
-      badge: "5% · México"
+      badge: "México"
     },
     {
       id: "nequi_co",
-      name: "Nequi / Bancolombia (Colombia)",
+      name: "Nequi / Bancolombia",
       feePercent: 5,
       feeFixed: 0,
       instructions: "Transferencia local en Colombia con verificación inmediata.",
-      badge: "5% · Colombia"
+      badge: "Colombia"
     },
     {
       id: "yape_pe",
-      name: "Yape / BCP / Interbank (Perú)",
+      name: "Yape / BCP (Perú)",
       feePercent: 5,
       feeFixed: 0,
       instructions: "Recepción rápida desde billeteras y bancos peruanos.",
-      badge: "5% · Perú"
+      badge: "Perú"
     },
     {
       id: "paypal",
@@ -80,7 +80,7 @@ export const REMESA_CONFIG = {
       feePercent: 5,
       feeFixed: 0,
       instructions: "Procesamiento seguro vía PayPal con tarifa única del 5%.",
-      badge: "5% comisión"
+      badge: "Global"
     }
   ],
 
