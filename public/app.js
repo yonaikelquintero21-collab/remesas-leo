@@ -415,7 +415,7 @@ const I18N = {
     nav_cta: "Enviar dinero",
     hero_title: "Transferencias internacionales seguras, ágiles y transparentes.",
     hero_lead:
-      "Operamos envíos directos entre Estados Unidos, España, Canadá, México, Colombia y Perú. Envía tus fondos mediante canales locales verificados con tarifa única del 5% y entrega garantizada a tu destinatario.",
+      "Operamos envíos directos hacia Colombia, Venezuela, Estados Unidos, Perú, España, Canadá y México. Envía tus fondos mediante canales locales verificados con tarifa única del 5% y entrega garantizada a tu destinatario.",
     hero_cta_primary: "Iniciar envío ahora",
     hero_cta_secondary: "Ver tasas y países",
     calc_title: "Calcula tu envío",
@@ -430,11 +430,11 @@ const I18N = {
     how_title: "Proceso operativo paso a paso",
     how_sub: "Claridad absoluta desde la cotización hasta la entrega del comprobante oficial en destino.",
     rates_title: "Tasas de hoy y corredores habilitados",
-    rates_sub: "Consulta la tasa vigente por dólar y los métodos de entrega disponibles en nuestros 6 países.",
+    rates_sub: "Consulta la tasa vigente por dólar y los métodos de entrega disponibles en nuestros 7 países.",
     sec_title: "Seguridad y garantías en cada operación",
     sec_sub: "Protocolos claros para que operes con total tranquilidad desde el primer envío.",
     rev_title: "Clientes que ya confían en nosotros",
-    rev_sub: "Calificaciones verificadas de usuarios que envían dinero de forma regular entre nuestros 6 países.",
+    rev_sub: "Calificaciones verificadas de usuarios que envían dinero de forma regular entre nuestros 7 países.",
     contact_title: "Canales directos de contacto",
     contact_sub: "Escríbenos o llámanos directamente para cotizar, verificar una orden o resolver cualquier duda."
   },
@@ -447,7 +447,7 @@ const I18N = {
     nav_cta: "Send money",
     hero_title: "Safe, fast, and transparent international money transfers.",
     hero_lead:
-      "We operate direct transfers across the United States, Spain, Canada, Mexico, Colombia, and Peru. Send via verified local channels with a flat 5% fee and guaranteed payout.",
+      "We operate direct transfers to Colombia, Venezuela, the United States, Peru, Spain, Canada, and Mexico. Send via verified local channels with a flat 5% fee and guaranteed payout.",
     hero_cta_primary: "Start transfer now",
     hero_cta_secondary: "View rates & countries",
     calc_title: "Calculate your transfer",
@@ -462,11 +462,11 @@ const I18N = {
     how_title: "How our transfer process works",
     how_sub: "Full transparency from your instant quote to the official payout receipt.",
     rates_title: "Today's rates & active corridors",
-    rates_sub: "Check live rates per USD and payout methods across all 6 countries.",
+    rates_sub: "Check live rates per USD and payout methods across all 7 countries.",
     sec_title: "Security and guarantees on every transfer",
     sec_sub: "Clear verification protocols so you can send money with complete peace of mind.",
     rev_title: "Verified client reviews",
-    rev_sub: "Real ratings from customers sending money regularly across our 6 corridors.",
+    rev_sub: "Real ratings from customers sending money regularly across our 7 corridors.",
     contact_title: "Direct support channels",
     contact_sub: "Call or message us directly to get a quote, track an order, or ask any question."
   }

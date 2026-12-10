@@ -84,7 +84,7 @@ export const REMESA_CONFIG = {
     }
   ],
 
-  // Únicamente los 6 países habilitados: Colombia, Estados Unidos, Perú, España, Canadá y México
+  // 7 países habilitados: Colombia, Venezuela, Estados Unidos, Perú, España, Canadá y México
   destinations: [
     {
       code: "CO",
@@ -96,6 +96,17 @@ export const REMESA_CONFIG = {
       deliveryTime: "10 – 25 min",
       payoutMethods: ["Nequi", "Daviplata", "Bancolombia", "Banco de Bogotá"],
       requiredFields: "Nombre completo, Cédula, N° Nequi/Daviplata o Cuenta bancaria"
+    },
+    {
+      code: "VE",
+      country: "Venezuela",
+      currency: "VES",
+      currencyName: "Bolívares",
+      ratePerUSD: 44.8,
+      decimals: 2,
+      deliveryTime: "10 – 25 min",
+      payoutMethods: ["Pago Móvil", "Banesco", "Mercantil", "Banco de Venezuela"],
+      requiredFields: "Nombre completo, Cédula, Teléfono (Pago Móvil) o N° de cuenta y Banco"
     },
     {
       code: "US",

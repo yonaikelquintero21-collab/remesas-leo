@@ -52,11 +52,11 @@ function parseTitle(s) {
 
 const REMESA_FEATURES = {
   tag: "Corredor Internacional · Tarifa Única 5%",
-  title: "Envíos entre 6 países\n*con entrega garantizada*",
+  title: "Envíos entre 7 países\n*con entrega garantizada*",
   collaboration: {
     title: "Recepción ágil en canales locales",
     description:
-      "Recibimos tus fondos desde Estados Unidos, España, Canadá, México, Colombia y Perú mediante Zelle, Bizum, Interac, SPEI o transferencia bancaria verificada."
+      "Recibimos tus fondos desde Estados Unidos, España, Canadá, México, Colombia y Perú mediante Zelle, Bizum, Interac, SPEI o transferencia, con entregas directas incluso a Venezuela."
   },
   reports: {
     title: "Liquidación directa · Comisión 5%",
@@ -67,7 +67,7 @@ const REMESA_FEATURES = {
     title: "Red de bancos y billeteras",
     description:
       "Conectamos los principales sistemas de pago de América y Europa para que tu dinero llegue sin intermediarios innecesarios.",
-    tools: ["Zelle", "Bizum", "Interac", "SPEI"]
+    tools: ["Zelle", "Bizum", "Pago Móvil", "Nequi"]
   },
   insights: {
     title: "Rendimiento y entregas semanales",

@@ -1421,3 +1421,37 @@ select option {
     min-height: 44px;
   }
 }
+
+@media (max-width: 440px) {
+  .header-inner {
+    gap: 0.45rem;
+  }
+
+  .brand {
+    font-size: 0.98rem;
+    gap: 0.45rem;
+  }
+
+  .brand-logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  .lang-btn {
+    padding: 0.28rem 0.44rem;
+    font-size: 0.69rem;
+  }
+
+  .country-select {
+    max-width: 55%;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 0.82rem;
+    padding: 0.4rem 1.7rem 0.4rem 0.7rem;
+  }
+
+  .amount-input {
+    font-size: 1.35rem;
+  }
+}
