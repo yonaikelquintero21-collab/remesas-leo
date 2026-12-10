@@ -34,10 +34,15 @@
       </nav>
 
       <div class="header-actions">
-        <select id="lang-select" class="lang-select" aria-label="Idioma">
-          <option value="es-US" selected>ES · EE. UU.</option>
-          <option value="en-US">EN · US</option>
-        </select>
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="Seleccionar idioma">
+          <svg class="lang-globe" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+            <path d="M2 12h20" />
+          </svg>
+          <button type="button" class="lang-btn active" data-lang="es-US" aria-pressed="true">Español (US)</button>
+          <button type="button" class="lang-btn" data-lang="en-US" aria-pressed="false">English (US)</button>
+        </div>
         <a href="#solicitud" class="btn btn-dark btn-sm" data-i18n="nav_cta">Enviar dinero</a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"

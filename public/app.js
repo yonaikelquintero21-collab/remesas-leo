@@ -53,7 +53,7 @@ const els = {
   summarySchedule: document.getElementById("summary-schedule"),
   footerSchedule: document.getElementById("footer-schedule"),
   faqItems: document.querySelectorAll(".faq-item"),
-  langSelect: document.getElementById("lang-select"),
+  langButtons: document.querySelectorAll(".lang-btn"),
   contactPhoneLink: document.getElementById("contact-phone-link"),
   contactPhoneText: document.getElementById("contact-phone-text"),
   contactWhatsappLink: document.getElementById("contact-whatsapp-link"),
@@ -397,12 +397,12 @@ function bindEvents() {
     });
   });
 
-  // Language switcher (ES US default / EN US)
-  if (els.langSelect) {
-    els.langSelect.addEventListener("change", (e) => {
-      applyLanguage(e.target.value);
+  // Language pill switcher (Español (US) default / English (US))
+  els.langButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyLanguage(btn.dataset.lang);
     });
-  }
+  });
 }
 
 const I18N = {
@@ -476,7 +476,11 @@ function applyLanguage(lang) {
   const normalized = I18N[lang] ? lang : "es-US";
   const dict = I18N[normalized];
   document.documentElement.lang = normalized;
-  if (els.langSelect) els.langSelect.value = normalized;
+  els.langButtons.forEach((btn) => {
+    const isActive = btn.dataset.lang === normalized;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
+  });
   try {
     localStorage.setItem("nexoglobal_lang", normalized);
   } catch {}
