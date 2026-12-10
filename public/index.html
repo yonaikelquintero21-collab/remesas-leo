@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remesa — Envíos de dinero rápidos y directos</title>
+  <meta name="description" content="Envía dinero a tu familia de forma directa, transparente y rápida. Cotiza tu remesa al instante y recibe atención personalizada." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17L17 7" />
+            <path d="M7 7h10v10" />
+          </svg>
+        </span>
+        <span data-brand-name>Remesa</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navegación principal">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#tasas">Tasas del día</a>
+        <a href="#solicitud">Enviar dinero</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#solicitud" class="btn btn-dark btn-sm">Hacer un envío</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Remesa directa: envía dinero a quien quieras, sin complicaciones.</h1>
+          <p class="hero-lead">
+            Me transfieres el monto en tu método de pago preferido y yo entrego el dinero directamente en la cuenta o billetera de tu destinatario en minutos.
+          </p>
+
+          <div class="hero-trust-row">
+            <span class="trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              Entrega en 10 a 45 min
+            </span>
+            <span class="trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              Comprobante verificado
+            </span>
+            <span class="trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              Trato directo por WhatsApp
+            </span>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#solicitud" class="btn btn-primary">Iniciar envío ahora</a>
+            <a href="#tasas" class="btn btn-outline">Ver tasas y países</a>
+          </div>
+        </div>
+
+        <aside class="calc-card" aria-label="Calculadora de remesas">
+          <div class="calc-header">
+            <h2 class="calc-title">Calcula tu envío</h2>
+            <span class="live-pill">
+              <span class="live-dot" aria-hidden="true"></span>
+              Tasa del día
+            </span>
+          </div>
+
+          <div class="field-box">
+            <div class="field-top">
+              <label class="field-label" for="calc-amount">Tú envías</label>
+              <span class="field-label tabular" id="calc-limits">Mín. $10 · Máx. $5,000</span>
+            </div>
+            <div class="field-row">
+              <input
+                id="calc-amount"
+                class="amount-input"
+                type="number"
+                min="1"
+                step="1"
+                value="100"
+                inputmode="decimal"
+                aria-label="Monto a enviar en dólares"
+              />
+              <span class="currency-tag">USD</span>
+            </div>
+          </div>
+
+          <div class="quick-amounts" role="group" aria-label="Montos rápidos">
+            <button type="button" class="chip-btn" data-amount="50">$50</button>
+            <button type="button" class="chip-btn active" data-amount="100">$100</button>
+            <button type="button" class="chip-btn" data-amount="200">$200</button>
+            <button type="button" class="chip-btn" data-amount="500">$500</button>
+          </div>
+
+          <div class="calc-select-group">
+            <label for="calc-method">Cómo me envías el dinero</label>
+            <select id="calc-method" class="full-select"></select>
+          </div>
+
+          <div class="field-box">
+            <div class="field-top">
+              <span class="field-label">Tu destinatario recibe</span>
+              <span class="field-label" id="calc-delivery-time">10 – 25 min</span>
+            </div>
+            <div class="field-row">
+              <input
+                id="calc-receive"
+                class="amount-input"
+                type="text"
+                readonly
+                aria-label="Monto que recibe el destinatario"
+              />
+              <select id="calc-country" class="country-select" aria-label="País de destino"></select>
+            </div>
+          </div>
+
+          <div class="calc-breakdown">
+            <div class="breakdown-row">
+              <span>Tasa aplicada</span>
+              <strong id="calc-rate-text">—</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>Tarifa del método de pago</span>
+              <strong id="calc-fee-text">$0.00 USD</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>Monto neto convertido</span>
+              <strong id="calc-net-text">$100.00 USD</strong>
+            </div>
+          </div>
+
+          <button type="button" id="calc-continue-btn" class="btn btn-primary" style="width: 100%;">
+            Continuar con este envío
+          </button>
+          <p class="calc-footnote" id="calc-updated-label"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Así funciona tu envío paso a paso</h2>
+          <p>Un proceso transparente de principio a fin: sabes exactamente cuánto llega antes de transferir.</p>
+        </div>
+
+        <div class="steps-rail">
+          <article class="step-panel">
+            <div class="step-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2" />
+                <path d="M8 6h8M8 10h8M8 14h4M8 18h4" />
+              </svg>
+            </div>
+            <h3>1. Cotizas y llenas los datos</h3>
+            <p>Elige el monto, el país de destino y escribe los datos de la persona que va a recibir el dinero.</p>
+          </article>
+
+          <article class="step-panel">
+            <div class="step-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+                <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+                <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
+              </svg>
+            </div>
+            <h3>2. Me envías el monto</h3>
+            <p>Te comparto la cuenta (Zelle, Binance, transferencia o efectivo) por WhatsApp y envías tu comprobante.</p>
+          </article>
+
+          <article class="step-panel">
+            <div class="step-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <path d="m9 11 3 3L22 4" />
+              </svg>
+            </div>
+            <h3>3. Entrego y te confirmo</h3>
+            <p>Realizo la transferencia al destinatario en el banco o billetera elegida y te mando el soporte de pago.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tasas" style="padding-top: 1rem;">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Tasas de hoy y países disponibles</h2>
+          <p>Consulta la tasa por cada dólar enviado y los métodos de entrega disponibles en cada destino.</p>
+        </div>
+
+        <div class="rates-wrap">
+          <table class="rates-table">
+            <thead>
+              <tr>
+                <th>País destino</th>
+                <th>Tasa (1 USD)</th>
+                <th>Métodos de entrega</th>
+                <th>Tiempo estimado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="rates-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-deep" id="solicitud">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Prepara tu solicitud de envío</h2>
+          <p>Completa los datos del remitente y del destinatario para generar tu código de orden y enviarlo por WhatsApp.</p>
+        </div>
+
+        <div class="order-layout">
+          <form class="order-form-card" id="order-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="order-amount">Monto que envías (USD)</label>
+                <input id="order-amount" type="number" min="1" step="1" value="100" required />
+              </div>
+
+              <div class="form-field">
+                <label for="order-country">País destino</label>
+                <select id="order-country" required></select>
+              </div>
+
+              <div class="form-field full">
+                <label for="order-method">¿Cómo me vas a pagar?</label>
+                <select id="order-method" required></select>
+                <span class="form-hint" id="order-method-hint"></span>
+              </div>
+
+              <hr class="form-divider" />
+
+              <div class="form-field">
+                <label for="sender-name">Tu nombre completo</label>
+                <input id="sender-name" type="text" placeholder="Ej. Carlos Mendoza" required />
+              </div>
+
+              <div class="form-field">
+                <label for="sender-phone">Tu WhatsApp / Teléfono</label>
+                <input id="sender-phone" type="tel" placeholder="Ej. +1 305 555 0144" required />
+              </div>
+
+              <hr class="form-divider" />
+
+              <div class="form-field">
+                <label for="recipient-name">Nombre de quien recibe</label>
+                <input id="recipient-name" type="text" placeholder="Ej. María Rodríguez" required />
+              </div>
+
+              <div class="form-field">
+                <label for="recipient-doc">Cédula / DNI / Documento</label>
+                <input id="recipient-doc" type="text" placeholder="Ej. V-18.452.901" required />
+              </div>
+
+              <div class="form-field">
+                <label for="recipient-payout">Banco o billetera destino</label>
+                <select id="recipient-payout" required></select>
+              </div>
+
+              <div class="form-field">
+                <label for="recipient-account">N° de cuenta, teléfono o CLABE</label>
+                <input id="recipient-account" type="text" placeholder="Dato donde cae el dinero" required />
+              </div>
+
+              <div class="form-field full">
+                <label for="order-notes">Nota adicional (opcional)</label>
+                <textarea id="order-notes" rows="2" placeholder="Ej. Avisar cuando esté listo, es Pago Móvil del Banco de Venezuela."></textarea>
+                <span class="form-hint" id="recipient-required-hint"></span>
+              </div>
+            </div>
+
+            <div class="form-status" id="form-status" role="alert"></div>
+          </form>
+
+          <aside class="summary-card" aria-label="Resumen de la orden">
+            <h3>Resumen de tu orden</h3>
+            <div class="ref-box">
+              <span>Referencia</span>
+              <strong id="order-ref">REM-0000</strong>
+            </div>
+
+            <div class="summary-list">
+              <div class="summary-row">
+                <span>Envías</span>
+                <strong id="sum-send">$100.00 USD</strong>
+              </div>
+              <div class="summary-row">
+                <span>Método de pago</span>
+                <strong id="sum-method">—</strong>
+              </div>
+              <div class="summary-row">
+                <span>Tarifa del método</span>
+                <strong id="sum-fee">$0.00 USD</strong>
+              </div>
+              <div class="summary-row">
+                <span>Destino</span>
+                <strong id="sum-country">—</strong>
+              </div>
+              <div class="summary-row">
+                <span>Tasa aplicada</span>
+                <strong id="sum-rate">—</strong>
+              </div>
+              <div class="summary-row">
+                <span>Recibe</span>
+                <strong id="sum-recipient">Por completar</strong>
+              </div>
+            </div>
+
+            <div class="summary-total">
+              <span>Total a entregar</span>
+              <strong id="sum-receive">—</strong>
+            </div>
+
+            <div class="summary-actions">
+              <button type="button" id="send-whatsapp-btn" class="btn btn-whatsapp">
+                Enviar solicitud por WhatsApp
+              </button>
+              <button type="button" id="copy-summary-btn" class="btn btn-ghost-light">
+                Copiar resumen de orden
+              </button>
+            </div>
+
+            <div class="method-note" id="summary-schedule">
+              Horario de atención: Lunes a Sábado · 8:00 a.m. – 8:00 p.m.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="preguntas">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Preguntas frecuentes</h2>
+          <p>Respuestas rápidas sobre tiempos, seguridad y métodos de pago.</p>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              ¿Cuánto tarda en llegar el dinero a mi destinatario?
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="faq-body">
+              Una vez confirmado tu pago con el comprobante, la entrega suele tardar entre 10 y 45 minutos dependiendo del país y el banco receptor.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              ¿Cómo sé que mi dinero está seguro?
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="faq-body">
+              Cada envío genera un código de referencia único. Al completar la transferencia al destinatario, te enviamos de inmediato el comprobante oficial del banco o billetera.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              ¿Qué métodos puedo usar para enviarte el dinero?
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="faq-body">
+              Puedes transferir por Zelle, Binance Pay / USDT, transferencia bancaria en EE. UU., PayPal o coordinar entrega en efectivo según disponibilidad.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              ¿Qué pasa si me equivoco en un dato del destinatario?
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="faq-body">
+              Antes de ejecutar el envío, siempre verificamos los datos contigo por WhatsApp. Si notas un error, avísanos de inmediato antes de procesar la transferencia.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong data-brand-name>Remesa</strong> — Servicio de remesas personalizadas.</span>
+      <span id="footer-schedule"></span>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "remesas-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plataforma web de remesas y envíos de dinero personalizados",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}

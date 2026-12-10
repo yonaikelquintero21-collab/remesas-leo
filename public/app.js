@@ -1,0 +1,385 @@
+import { REMESA_CONFIG } from "./config.js";
+
+const state = {
+  amountUSD: 100,
+  countryCode: REMESA_CONFIG.destinations[0].code,
+  methodId: REMESA_CONFIG.incomingMethods[0].id,
+  orderRef: generateOrderRef()
+};
+
+const els = {
+  brandNames: document.querySelectorAll("[data-brand-name]"),
+  menuToggle: document.getElementById("menu-toggle"),
+  navLinks: document.getElementById("nav-links"),
+  calcAmount: document.getElementById("calc-amount"),
+  calcLimits: document.getElementById("calc-limits"),
+  calcMethod: document.getElementById("calc-method"),
+  calcCountry: document.getElementById("calc-country"),
+  calcReceive: document.getElementById("calc-receive"),
+  calcDeliveryTime: document.getElementById("calc-delivery-time"),
+  calcRateText: document.getElementById("calc-rate-text"),
+  calcFeeText: document.getElementById("calc-fee-text"),
+  calcNetText: document.getElementById("calc-net-text"),
+  calcUpdatedLabel: document.getElementById("calc-updated-label"),
+  calcContinueBtn: document.getElementById("calc-continue-btn"),
+  quickChips: document.querySelectorAll(".chip-btn"),
+  ratesTableBody: document.getElementById("rates-table-body"),
+
+  orderForm: document.getElementById("order-form"),
+  orderAmount: document.getElementById("order-amount"),
+  orderCountry: document.getElementById("order-country"),
+  orderMethod: document.getElementById("order-method"),
+  orderMethodHint: document.getElementById("order-method-hint"),
+  senderName: document.getElementById("sender-name"),
+  senderPhone: document.getElementById("sender-phone"),
+  recipientName: document.getElementById("recipient-name"),
+  recipientDoc: document.getElementById("recipient-doc"),
+  recipientPayout: document.getElementById("recipient-payout"),
+  recipientAccount: document.getElementById("recipient-account"),
+  orderNotes: document.getElementById("order-notes"),
+  recipientRequiredHint: document.getElementById("recipient-required-hint"),
+  formStatus: document.getElementById("form-status"),
+
+  orderRef: document.getElementById("order-ref"),
+  sumSend: document.getElementById("sum-send"),
+  sumMethod: document.getElementById("sum-method"),
+  sumFee: document.getElementById("sum-fee"),
+  sumCountry: document.getElementById("sum-country"),
+  sumRate: document.getElementById("sum-rate"),
+  sumRecipient: document.getElementById("sum-recipient"),
+  sumReceive: document.getElementById("sum-receive"),
+  sendWhatsappBtn: document.getElementById("send-whatsapp-btn"),
+  copySummaryBtn: document.getElementById("copy-summary-btn"),
+  summarySchedule: document.getElementById("summary-schedule"),
+  footerSchedule: document.getElementById("footer-schedule"),
+  faqItems: document.querySelectorAll(".faq-item")
+};
+
+function generateOrderRef() {
+  const num = Math.floor(1000 + Math.random() * 9000);
+  return `REM-${num}`;
+}
+
+function getDestination(code = state.countryCode) {
+  return REMESA_CONFIG.destinations.find((d) => d.code === code) || REMESA_CONFIG.destinations[0];
+}
+
+function getMethod(id = state.methodId) {
+  return REMESA_CONFIG.incomingMethods.find((m) => m.id === id) || REMESA_CONFIG.incomingMethods[0];
+}
+
+function formatNumber(value, decimals = 2) {
+  return new Intl.NumberFormat("es-ES", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals
+  }).format(value);
+}
+
+function calculateQuote() {
+  const amount = Math.max(0, Number(state.amountUSD) || 0);
+  const method = getMethod();
+  const dest = getDestination();
+
+  const fee = amount > 0 ? (amount * (method.feePercent / 100)) + method.feeFixed : 0;
+  const netUSD = Math.max(0, amount - fee);
+  const receiveAmount = netUSD * dest.ratePerUSD;
+
+  return {
+    amount,
+    fee,
+    netUSD,
+    receiveAmount,
+    method,
+    dest
+  };
+}
+
+function populateSelects() {
+  els.brandNames.forEach((el) => {
+    el.textContent = REMESA_CONFIG.brandName;
+  });
+  document.title = `${REMESA_CONFIG.brandName} — Remesas rápidas y directas`;
+
+  els.calcLimits.textContent = `Mín. $${REMESA_CONFIG.minAmountUSD} · Máx. $${formatNumber(REMESA_CONFIG.maxAmountUSD, 0)}`;
+  els.calcUpdatedLabel.textContent = REMESA_CONFIG.rateUpdatedLabel;
+  els.summarySchedule.textContent = `Horario de atención: ${REMESA_CONFIG.scheduleText}`;
+  els.footerSchedule.textContent = REMESA_CONFIG.scheduleText;
+
+  // Methods
+  const methodOptions = REMESA_CONFIG.incomingMethods
+    .map((m) => `<option value="${m.id}">${m.name} (${m.badge})</option>`)
+    .join("");
+  els.calcMethod.innerHTML = methodOptions;
+  els.orderMethod.innerHTML = methodOptions;
+
+  // Countries
+  els.calcCountry.innerHTML = REMESA_CONFIG.destinations
+    .map((d) => `<option value="${d.code}">${d.currency} · ${d.country}</option>`)
+    .join("");
+
+  els.orderCountry.innerHTML = REMESA_CONFIG.destinations
+    .map((d) => `<option value="${d.code}">${d.country} (${d.currency})</option>`)
+    .join("");
+}
+
+function renderPayoutMethods() {
+  const dest = getDestination();
+  els.recipientPayout.innerHTML = dest.payoutMethods
+    .map((p) => `<option value="${p}">${p}</option>`)
+    .join("");
+  els.recipientRequiredHint.textContent = `Datos sugeridos para ${dest.country}: ${dest.requiredFields}.`;
+}
+
+function renderRatesTable() {
+  els.ratesTableBody.innerHTML = REMESA_CONFIG.destinations
+    .map(
+      (d) => `
+      <tr>
+        <td>
+          <div class="country-cell">
+            <span class="country-code">${d.code}</span>
+            <div>
+              <div>${d.country}</div>
+              <small style="color: var(--ink-muted); font-weight: 500;">${d.currencyName}</small>
+            </div>
+          </div>
+        </td>
+        <td class="rate-value tabular">${formatNumber(d.ratePerUSD, d.decimals)} ${d.currency}</td>
+        <td class="payout-tags">${d.payoutMethods.join(" · ")}</td>
+        <td class="tabular">${d.deliveryTime}</td>
+        <td style="text-align: right;">
+          <button type="button" class="btn btn-outline btn-sm" data-pick-country="${d.code}">
+            Enviar aquí
+          </button>
+        </td>
+      </tr>
+    `
+    )
+    .join("");
+
+  els.ratesTableBody.querySelectorAll("[data-pick-country]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.countryCode = btn.dataset.pickCountry;
+      syncUI(true);
+      document.getElementById("solicitud").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+}
+
+function syncUI(countryChanged = false) {
+  const quote = calculateQuote();
+
+  // Sync inputs without overwriting active typing unnecessarily
+  if (document.activeElement !== els.calcAmount) {
+    els.calcAmount.value = state.amountUSD;
+  }
+  if (document.activeElement !== els.orderAmount) {
+    els.orderAmount.value = state.amountUSD;
+  }
+
+  els.calcCountry.value = state.countryCode;
+  els.orderCountry.value = state.countryCode;
+  els.calcMethod.value = state.methodId;
+  els.orderMethod.value = state.methodId;
+
+  if (countryChanged) {
+    renderPayoutMethods();
+  }
+
+  // Quick chips active state
+  els.quickChips.forEach((chip) => {
+    chip.classList.toggle("active", Number(chip.dataset.amount) === Number(state.amountUSD));
+  });
+
+  // Calculator outputs
+  els.calcReceive.value = formatNumber(quote.receiveAmount, quote.dest.decimals);
+  els.calcDeliveryTime.textContent = quote.dest.deliveryTime;
+  els.calcRateText.textContent = `1 USD = ${formatNumber(quote.dest.ratePerUSD, quote.dest.decimals)} ${quote.dest.currency}`;
+  els.calcFeeText.textContent = `$${formatNumber(quote.fee, 2)} USD`;
+  els.calcNetText.textContent = `$${formatNumber(quote.netUSD, 2)} USD`;
+
+  // Form hints
+  els.orderMethodHint.textContent = quote.method.instructions;
+
+  // Order summary
+  els.orderRef.textContent = state.orderRef;
+  els.sumSend.textContent = `$${formatNumber(quote.amount, 2)} USD`;
+  els.sumMethod.textContent = quote.method.name;
+  els.sumFee.textContent = `$${formatNumber(quote.fee, 2)} USD`;
+  els.sumCountry.textContent = quote.dest.country;
+  els.sumRate.textContent = `${formatNumber(quote.dest.ratePerUSD, quote.dest.decimals)} ${quote.dest.currency}`;
+  els.sumRecipient.textContent = els.recipientName.value.trim() || "Por completar";
+  els.sumReceive.textContent = `${formatNumber(quote.receiveAmount, quote.dest.decimals)} ${quote.dest.currency}`;
+}
+
+function buildOrderMessage() {
+  const quote = calculateQuote();
+  const lines = [
+    `*Nueva solicitud de remesa — ${REMESA_CONFIG.brandName}*`,
+    `Referencia: ${state.orderRef}`,
+    ``,
+    `*1. Detalles del envío*`,
+    `• Envío: $${formatNumber(quote.amount, 2)} USD`,
+    `• Método de pago: ${quote.method.name}`,
+    `• Tarifa del método: $${formatNumber(quote.fee, 2)} USD`,
+    `• País destino: ${quote.dest.country}`,
+    `• Tasa: 1 USD = ${formatNumber(quote.dest.ratePerUSD, quote.dest.decimals)} ${quote.dest.currency}`,
+    `• Total a recibir: ${formatNumber(quote.receiveAmount, quote.dest.decimals)} ${quote.dest.currency}`,
+    ``,
+    `*2. Remitente*`,
+    `• Nombre: ${els.senderName.value.trim()}`,
+    `• WhatsApp: ${els.senderPhone.value.trim()}`,
+    ``,
+    `*3. Destinatario*`,
+    `• Nombre: ${els.recipientName.value.trim()}`,
+    `• Documento: ${els.recipientDoc.value.trim()}`,
+    `• Banco / Billetera: ${els.recipientPayout.value}`,
+    `• Cuenta / Teléfono: ${els.recipientAccount.value.trim()}`
+  ];
+
+  const notes = els.orderNotes.value.trim();
+  if (notes) {
+    lines.push(``, `*Nota:* ${notes}`);
+  }
+
+  return lines.join("\n");
+}
+
+function showStatus(message, type) {
+  els.formStatus.textContent = message;
+  els.formStatus.className = `form-status visible ${type}`;
+}
+
+function validateOrderForm() {
+  const amount = Number(state.amountUSD);
+  if (Number.isNaN(amount) || amount < REMESA_CONFIG.minAmountUSD || amount > REMESA_CONFIG.maxAmountUSD) {
+    showStatus(
+      `El monto debe estar entre $${REMESA_CONFIG.minAmountUSD} y $${REMESA_CONFIG.maxAmountUSD} USD.`,
+      "error"
+    );
+    els.orderAmount.focus();
+    return false;
+  }
+
+  const requiredFields = [
+    { el: els.senderName, label: "tu nombre completo" },
+    { el: els.senderPhone, label: "tu número de WhatsApp" },
+    { el: els.recipientName, label: "el nombre de quien recibe" },
+    { el: els.recipientDoc, label: "el documento del destinatario" },
+    { el: els.recipientAccount, label: "la cuenta o teléfono destino" }
+  ];
+
+  for (const field of requiredFields) {
+    if (!field.el.value.trim()) {
+      showStatus(`Por favor completa ${field.label} para continuar.`, "error");
+      field.el.focus();
+      return false;
+    }
+  }
+
+  els.formStatus.className = "form-status";
+  return true;
+}
+
+function bindEvents() {
+  // Mobile nav
+  els.menuToggle.addEventListener("click", () => {
+    const isOpen = els.navLinks.classList.toggle("open");
+    els.menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  els.navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      els.navLinks.classList.remove("open");
+      els.menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // Amount inputs
+  els.calcAmount.addEventListener("input", (e) => {
+    state.amountUSD = Math.max(0, Number(e.target.value) || 0);
+    els.orderAmount.value = e.target.value;
+    syncUI(false);
+  });
+
+  els.orderAmount.addEventListener("input", (e) => {
+    state.amountUSD = Math.max(0, Number(e.target.value) || 0);
+    els.calcAmount.value = e.target.value;
+    syncUI(false);
+  });
+
+  // Quick chips
+  els.quickChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      state.amountUSD = Number(chip.dataset.amount);
+      syncUI(false);
+    });
+  });
+
+  // Country & method selects
+  els.calcCountry.addEventListener("change", (e) => {
+    state.countryCode = e.target.value;
+    syncUI(true);
+  });
+
+  els.orderCountry.addEventListener("change", (e) => {
+    state.countryCode = e.target.value;
+    syncUI(true);
+  });
+
+  els.calcMethod.addEventListener("change", (e) => {
+    state.methodId = e.target.value;
+    syncUI(false);
+  });
+
+  els.orderMethod.addEventListener("change", (e) => {
+    state.methodId = e.target.value;
+    syncUI(false);
+  });
+
+  els.recipientName.addEventListener("input", () => {
+    syncUI(false);
+  });
+
+  els.calcContinueBtn.addEventListener("click", () => {
+    document.getElementById("solicitud").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => els.senderName.focus(), 350);
+  });
+
+  // WhatsApp submission
+  els.sendWhatsappBtn.addEventListener("click", () => {
+    if (!validateOrderForm()) return;
+    const msg = encodeURIComponent(buildOrderMessage());
+    const phone = REMESA_CONFIG.whatsappNumber.replace(/\D/g, "");
+    const url = `https://wa.me/${phone}?text=${msg}`;
+    showStatus("Orden lista. Se abrió WhatsApp con el resumen de tu envío.", "success");
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+
+  // Copy summary
+  els.copySummaryBtn.addEventListener("click", async () => {
+    if (!validateOrderForm()) return;
+    try {
+      await navigator.clipboard.writeText(buildOrderMessage().replaceAll("*", ""));
+      showStatus("Resumen copiado al portapapeles. Ya puedes pegarlo en WhatsApp o Telegram.", "success");
+    } catch {
+      showStatus("No se pudo copiar automáticamente. Usa el botón de WhatsApp.", "error");
+    }
+  });
+
+  // FAQ accordion
+  els.faqItems.forEach((item) => {
+    const trigger = item.querySelector(".faq-trigger");
+    trigger.addEventListener("click", () => {
+      const isOpen = item.classList.toggle("open");
+      trigger.setAttribute("aria-expanded", String(isOpen));
+    });
+  });
+}
+
+// Init
+populateSelects();
+renderPayoutMethods();
+renderRatesTable();
+syncUI(true);
+bindEvents();
