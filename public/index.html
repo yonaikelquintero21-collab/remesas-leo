@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Remesas Leo — Envíos de dinero rápidos y directos</title>
-  <meta name="description" content="Envía dinero a tu familia de forma directa, transparente y rápida. Cotiza tu remesa al instante y recibe atención personalizada." />
+  <meta name="description"
+    content="Envía dinero a tu familia de forma directa, transparente y rápida. Cotiza tu remesa al instante y recibe atención personalizada." />
   <link rel="icon" type="image/svg+xml" href="./logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
+
 <body>
   <header class="site-header">
     <div class="container header-inner">
@@ -29,7 +34,8 @@
       <div class="header-actions">
         <a href="#solicitud" class="btn btn-dark btn-sm">Hacer un envío</a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
             <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
@@ -41,28 +47,31 @@
     <section class="hero" id="inicio">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1>Remesa directa: envía dinero a quien quieras, sin complicaciones.</h1>
+          <h1>Remesas Leo: conecta el exterior con tu familia en minutos.</h1>
           <p class="hero-lead">
-            Me transfieres el monto en tu método de pago preferido y yo entrego el dinero directamente en la cuenta o billetera de tu destinatario en minutos.
+            Recibo tu dinero desde Estados Unidos, Europa o cualquier país por Zelle, Binance, transferencia o efectivo. Aplico una tarifa única del 10% sin cobros ocultos y entrego el monto directo a tu destinatario en el país.
           </p>
 
           <div class="hero-trust-row">
             <span class="trust-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 7v5l3 2" />
               </svg>
               Entrega en 10 a 45 min
             </span>
             <span class="trust-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 <path d="m9 12 2 2 4-4" />
               </svg>
-              Comprobante verificado
+              Tarifa única del 10%
             </span>
             <span class="trust-item">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
               Trato directo por WhatsApp
@@ -90,16 +99,8 @@
               <span class="field-label tabular" id="calc-limits">Mín. $10 · Máx. $5,000</span>
             </div>
             <div class="field-row">
-              <input
-                id="calc-amount"
-                class="amount-input"
-                type="number"
-                min="1"
-                step="1"
-                value="100"
-                inputmode="decimal"
-                aria-label="Monto a enviar en dólares"
-              />
+              <input id="calc-amount" class="amount-input" type="number" min="1" step="1" value="100"
+                inputmode="decimal" aria-label="Monto a enviar en dólares" />
               <span class="currency-tag">USD</span>
             </div>
           </div>
@@ -122,13 +123,8 @@
               <span class="field-label" id="calc-delivery-time">10 – 25 min</span>
             </div>
             <div class="field-row">
-              <input
-                id="calc-receive"
-                class="amount-input"
-                type="text"
-                readonly
-                aria-label="Monto que recibe el destinatario"
-              />
+              <input id="calc-receive" class="amount-input" type="text" readonly
+                aria-label="Monto que recibe el destinatario" />
               <select id="calc-country" class="country-select" aria-label="País de destino"></select>
             </div>
           </div>
@@ -139,8 +135,8 @@
               <strong id="calc-rate-text">—</strong>
             </div>
             <div class="breakdown-row">
-              <span>Tarifa del método de pago</span>
-              <strong id="calc-fee-text">$0.00 USD</strong>
+              <span>Comisión del servicio (10%)</span>
+              <strong id="calc-fee-text">$10.00 USD</strong>
             </div>
             <div class="breakdown-row">
               <span>Monto neto convertido</span>
@@ -156,6 +152,10 @@
       </div>
     </section>
 
+    <section id="operacion-en-vivo" aria-label="Cómo operamos tus remesas internacionales">
+      <div id="remesas-bento-root"></div>
+    </section>
+
     <section class="section" id="como-funciona">
       <div class="container">
         <div class="section-heading">
@@ -166,7 +166,8 @@
         <div class="steps-rail">
           <article class="step-panel">
             <div class="step-badge" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <rect x="4" y="2" width="16" height="20" rx="2" />
                 <path d="M8 6h8M8 10h8M8 14h4M8 18h4" />
               </svg>
@@ -177,25 +178,29 @@
 
           <article class="step-panel">
             <div class="step-badge" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
                 <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
                 <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
               </svg>
             </div>
             <h3>2. Me envías el monto</h3>
-            <p>Te comparto la cuenta (Zelle, Binance, transferencia o efectivo) por WhatsApp y envías tu comprobante.</p>
+            <p>Te comparto la cuenta (Zelle, Binance, transferencia o efectivo) por WhatsApp y envías tu comprobante.
+            </p>
           </article>
 
           <article class="step-panel">
             <div class="step-badge" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                 <path d="m9 11 3 3L22 4" />
               </svg>
             </div>
             <h3>3. Entrego y te confirmo</h3>
-            <p>Realizo la transferencia al destinatario en el banco o billetera elegida y te mando el soporte de pago.</p>
+            <p>Realizo la transferencia al destinatario en el banco o billetera elegida y te mando el soporte de pago.
+            </p>
           </article>
         </div>
       </div>
@@ -229,7 +234,8 @@
       <div class="container">
         <div class="section-heading">
           <h2>Prepara tu solicitud de envío</h2>
-          <p>Completa los datos del remitente y del destinatario para generar tu código de orden y enviarlo por WhatsApp.</p>
+          <p>Completa los datos del remitente y del destinatario para generar tu código de orden y enviarlo por
+            WhatsApp.</p>
         </div>
 
         <div class="order-layout">
@@ -287,7 +293,8 @@
 
               <div class="form-field full">
                 <label for="order-notes">Nota adicional (opcional)</label>
-                <textarea id="order-notes" rows="2" placeholder="Ej. Avisar cuando esté listo, es Pago Móvil del Banco de Venezuela."></textarea>
+                <textarea id="order-notes" rows="2"
+                  placeholder="Ej. Avisar cuando esté listo, es Pago Móvil del Banco de Venezuela."></textarea>
                 <span class="form-hint" id="recipient-required-hint"></span>
               </div>
             </div>
@@ -312,8 +319,8 @@
                 <strong id="sum-method">—</strong>
               </div>
               <div class="summary-row">
-                <span>Tarifa del método</span>
-                <strong id="sum-fee">$0.00 USD</strong>
+                <span>Comisión (10%)</span>
+                <strong id="sum-fee">$10.00 USD</strong>
               </div>
               <div class="summary-row">
                 <span>Destino</span>
@@ -362,48 +369,56 @@
           <div class="faq-item open">
             <button type="button" class="faq-trigger" aria-expanded="true">
               ¿Cuánto tarda en llegar el dinero a mi destinatario?
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </button>
             <div class="faq-body">
-              Una vez confirmado tu pago con el comprobante, la entrega suele tardar entre 10 y 45 minutos dependiendo del país y el banco receptor.
+              Una vez confirmado tu pago con el comprobante, la entrega suele tardar entre 10 y 45 minutos dependiendo
+              del país y el banco receptor.
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
               ¿Cómo sé que mi dinero está seguro?
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </button>
             <div class="faq-body">
-              Cada envío genera un código de referencia único. Al completar la transferencia al destinatario, te enviamos de inmediato el comprobante oficial del banco o billetera.
+              Cada envío genera un código de referencia único. Al completar la transferencia al destinatario, te
+              enviamos de inmediato el comprobante oficial del banco o billetera.
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
               ¿Qué métodos puedo usar para enviarte el dinero?
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </button>
             <div class="faq-body">
-              Puedes transferir por Zelle, Binance Pay / USDT, transferencia bancaria en EE. UU., PayPal o coordinar entrega en efectivo según disponibilidad.
+              Puedes transferir por Zelle, Binance Pay / USDT, transferencia bancaria en EE. UU., PayPal o coordinar
+              entrega en efectivo según disponibilidad.
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
               ¿Qué pasa si me equivoco en un dato del destinatario?
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="m6 9 6 6 6-6" />
               </svg>
             </button>
             <div class="faq-body">
-              Antes de ejecutar el envío, siempre verificamos los datos contigo por WhatsApp. Si notas un error, avísanos de inmediato antes de procesar la transferencia.
+              Antes de ejecutar el envío, siempre verificamos los datos contigo por WhatsApp. Si notas un error,
+              avísanos de inmediato antes de procesar la transferencia.
             </div>
           </div>
         </div>
@@ -419,5 +434,7 @@
   </footer>
 
   <script type="module" src="./app.js"></script>
+  <script type="module" src="./remesas-bento.js"></script>
 </body>
+
 </html>

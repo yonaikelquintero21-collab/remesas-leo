@@ -13,47 +13,47 @@ export const REMESA_CONFIG = {
   maxAmountUSD: 5000,
   rateUpdatedLabel: "Actualizado hoy · Tasa sujeta a confirmación al enviar",
 
-  // Métodos con los que la gente te envía el dinero a ti
+  // Métodos con los que la gente te envía el dinero a ti (tarifa fija del 10% por servicio de remesa)
   incomingMethods: [
     {
       id: "zelle",
       name: "Zelle (USD)",
-      feePercent: 0,
+      feePercent: 10,
       feeFixed: 0,
-      instructions: "Solicita el correo Zelle al confirmar tu orden por WhatsApp.",
-      badge: "Sin comisión"
+      instructions: "Solicita el correo Zelle al confirmar tu orden por WhatsApp. Tarifa única del 10%.",
+      badge: "10% comisión"
     },
     {
       id: "binance",
       name: "Binance Pay / USDT",
-      feePercent: 0,
+      feePercent: 10,
       feeFixed: 0,
-      instructions: "Transferencia directa por Binance Pay ID o red TRC20 / BEP20.",
-      badge: "Instantáneo"
+      instructions: "Transferencia directa por Binance Pay ID o red TRC20 / BEP20. Tarifa única del 10%.",
+      badge: "10% · Instantáneo"
     },
     {
       id: "bank_us",
       name: "Transferencia Bancaria (ACH / Wire)",
-      feePercent: 0,
+      feePercent: 10,
       feeFixed: 0,
-      instructions: "Te compartimos los datos de cuenta al iniciar la solicitud.",
-      badge: "0% tarifa"
+      instructions: "Te compartimos los datos de cuenta al iniciar la solicitud. Tarifa única del 10%.",
+      badge: "10% comisión"
     },
     {
       id: "paypal",
       name: "PayPal",
-      feePercent: 5.4,
-      feeFixed: 0.3,
-      instructions: "Aplica comisión estándar de PayPal por procesamiento.",
-      badge: "Aplica tarifa"
+      feePercent: 10,
+      feeFixed: 0,
+      instructions: "Envío seguro por PayPal con tarifa única del 10%.",
+      badge: "10% comisión"
     },
     {
       id: "cash",
       name: "Efectivo (Entrega personal)",
-      feePercent: 0,
+      feePercent: 10,
       feeFixed: 0,
-      instructions: "Coordinamos punto de entrega seguro según tu ciudad.",
-      badge: "Acordar cita"
+      instructions: "Coordinamos punto de entrega seguro según tu ciudad. Tarifa única del 10%.",
+      badge: "10% · Cita"
     }
   ],
 
