@@ -4,7 +4,7 @@
  * métodos donde recibes el dinero, países destino y tasas del día.
  */
 export const REMESA_CONFIG = {
-  brandName: "Remesa",
+  brandName: "Remesas Leo",
   tagline: "Envíos directos, claros y sin complicaciones",
   // Número de WhatsApp con código de país, sin "+" ni espacios (ej: 13055550199)
   whatsappNumber: "13055550199",
