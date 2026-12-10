@@ -13,47 +13,47 @@ export const REMESA_CONFIG = {
   maxAmountUSD: 5000,
   rateUpdatedLabel: "Actualizado hoy · Tasa sujeta a confirmación al enviar",
 
-  // Métodos con los que la gente te envía el dinero a ti (tarifa fija del 10% por servicio de remesa)
+  // Métodos con los que la gente te envía el dinero a ti (tarifa fija del 5% por servicio de remesa)
   incomingMethods: [
     {
       id: "zelle",
       name: "Zelle (USD)",
-      feePercent: 10,
+      feePercent: 5,
       feeFixed: 0,
-      instructions: "Solicita el correo Zelle al confirmar tu orden por WhatsApp. Tarifa única del 10%.",
-      badge: "10% comisión"
+      instructions: "Solicita el correo Zelle al confirmar tu orden por WhatsApp. Tarifa única del 5%.",
+      badge: "5% comisión"
     },
     {
       id: "binance",
       name: "Binance Pay / USDT",
-      feePercent: 10,
+      feePercent: 5,
       feeFixed: 0,
-      instructions: "Transferencia directa por Binance Pay ID o red TRC20 / BEP20. Tarifa única del 10%.",
-      badge: "10% · Instantáneo"
+      instructions: "Transferencia directa por Binance Pay ID o red TRC20 / BEP20. Tarifa única del 5%.",
+      badge: "5% · Instantáneo"
     },
     {
       id: "bank_us",
       name: "Transferencia Bancaria (ACH / Wire)",
-      feePercent: 10,
+      feePercent: 5,
       feeFixed: 0,
-      instructions: "Te compartimos los datos de cuenta al iniciar la solicitud. Tarifa única del 10%.",
-      badge: "10% comisión"
+      instructions: "Te compartimos los datos de cuenta al iniciar la solicitud. Tarifa única del 5%.",
+      badge: "5% comisión"
     },
     {
       id: "paypal",
       name: "PayPal",
-      feePercent: 10,
+      feePercent: 5,
       feeFixed: 0,
-      instructions: "Envío seguro por PayPal con tarifa única del 10%.",
-      badge: "10% comisión"
+      instructions: "Envío seguro por PayPal con tarifa única del 5%.",
+      badge: "5% comisión"
     },
     {
       id: "cash",
       name: "Efectivo (Entrega personal)",
-      feePercent: 10,
+      feePercent: 5,
       feeFixed: 0,
-      instructions: "Coordinamos punto de entrega seguro según tu ciudad. Tarifa única del 10%.",
-      badge: "10% · Cita"
+      instructions: "Coordinamos punto de entrega seguro según tu ciudad. Tarifa única del 5%.",
+      badge: "5% · Cita"
     }
   ],
 

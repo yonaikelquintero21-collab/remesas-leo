@@ -51,7 +51,7 @@ function parseTitle(s) {
 }
 
 const REMESA_FEATURES = {
-  tag: "Operación Internacional · Tarifa Fija 10%",
+  tag: "Operación Internacional · Tarifa Fija 5%",
   title: "Envíos desde el exterior\n*directo a tu gente*",
   collaboration: {
     title: "Recepción internacional sin fronteras",
@@ -59,9 +59,9 @@ const REMESA_FEATURES = {
       "Recibimos tu dinero desde Estados Unidos, Europa o Latinoamérica por Zelle, Binance USDT, transferencia bancaria o efectivo, con atención directa por WhatsApp."
   },
   reports: {
-    title: "Entrega verificada · Comisión 10%",
+    title: "Entrega verificada · Comisión 5%",
     description:
-      "Aplicamos una tarifa única y transparente del 10% sobre el envío y transferimos el monto exacto a tu destinatario en minutos, enviándote el soporte oficial."
+      "Aplicamos una tarifa única y transparente del 5% sobre el envío y transferimos el monto exacto a tu destinatario en minutos, enviándote el soporte oficial."
   },
   integrations: {
     title: "Canales de pago y entrega",
@@ -337,7 +337,7 @@ function FlowCard({ features, uid, reduced, inView }) {
                   h(
                     React.Fragment,
                     null,
-                    h("text", { x: "10", y: "16", fontSize: "7", fill: "var(--ib-muted)", fontFamily: "var(--ib-mono)" }, "ENVÍO #" + orders + " · 10%"),
+                    h("text", { x: "10", y: "16", fontSize: "7", fill: "var(--ib-muted)", fontFamily: "var(--ib-mono)" }, "ENVÍO #" + orders + " · 5%"),
                     h("rect", { x: "10", y: "24", width: "68", height: "5", rx: "1", fill: "var(--ib-ink)", opacity: ".75" }),
                     h("rect", { x: "10", y: "33", width: "92", height: "3", rx: "1", fill: "var(--ib-line-strong)" }),
                     h("rect", { x: "10", y: "39", width: "80", height: "3", rx: "1", fill: "var(--ib-line-strong)" }),
