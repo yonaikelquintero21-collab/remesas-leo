@@ -1,75 +1,88 @@
 /**
- * CONFIGURACIÓN PRINCIPAL DE TU PÁGINA DE REMESAS
+ * CONFIGURACIÓN PRINCIPAL DE REMESAS LEO
  * Edita este archivo con tus datos reales: nombre de marca, número de WhatsApp,
- * métodos donde recibes el dinero, países destino y tasas del día.
+ * métodos autorizados de recepción, países disponibles y tasas del día.
  */
 export const REMESA_CONFIG = {
   brandName: "Remesas Leo",
-  tagline: "Envíos directos, claros y sin complicaciones",
+  tagline: "Corredor internacional de remesas · Tarifa única del 5%",
   // Número de WhatsApp con código de país, sin "+" ni espacios (ej: 13055550199)
   whatsappNumber: "13055550199",
   scheduleText: "Lunes a Sábado · 8:00 a.m. – 8:00 p.m.",
   minAmountUSD: 10,
   maxAmountUSD: 5000,
-  rateUpdatedLabel: "Actualizado hoy · Tasa sujeta a confirmación al enviar",
+  rateUpdatedLabel: "Tasas actualizadas hoy · Confirmación inmediata al enviar tu orden",
 
-  // Métodos con los que la gente te envía el dinero a ti (tarifa fija del 5% por servicio de remesa)
+  // Métodos con los que el cliente envía el dinero (tarifa única del 5%)
   incomingMethods: [
     {
       id: "zelle",
-      name: "Zelle (USD)",
+      name: "Zelle (Estados Unidos)",
       feePercent: 5,
       feeFixed: 0,
-      instructions: "Solicita el correo Zelle al confirmar tu orden por WhatsApp. Tarifa única del 5%.",
-      badge: "5% comisión"
-    },
-    {
-      id: "binance",
-      name: "Binance Pay / USDT",
-      feePercent: 5,
-      feeFixed: 0,
-      instructions: "Transferencia directa por Binance Pay ID o red TRC20 / BEP20. Tarifa única del 5%.",
-      badge: "5% · Instantáneo"
+      instructions: "Te compartimos el titular y correo Zelle verificado al confirmar tu orden.",
+      badge: "5% · Inmediato"
     },
     {
       id: "bank_us",
-      name: "Transferencia Bancaria (ACH / Wire)",
+      name: "Transferencia Bancaria EE. UU. (ACH / Wire)",
       feePercent: 5,
       feeFixed: 0,
-      instructions: "Te compartimos los datos de cuenta al iniciar la solicitud. Tarifa única del 5%.",
+      instructions: "Disponible para transferencias locales e internacionales en dólares.",
       badge: "5% comisión"
+    },
+    {
+      id: "bizum_sepa",
+      name: "Bizum / Transferencia SEPA (España)",
+      feePercent: 5,
+      feeFixed: 0,
+      instructions: "Recepción ágil desde cualquier banco en España vía Bizum o IBAN SEPA.",
+      badge: "5% · España"
+    },
+    {
+      id: "interac",
+      name: "Interac e-Transfer (Canadá)",
+      feePercent: 5,
+      feeFixed: 0,
+      instructions: "Envío directo desde tu banca canadiense por Interac e-Transfer.",
+      badge: "5% · Canadá"
+    },
+    {
+      id: "spei_mx",
+      name: "Transferencia SPEI (México)",
+      feePercent: 5,
+      feeFixed: 0,
+      instructions: "Acreditación rápida desde cualquier banco mexicano mediante CLABE SPEI.",
+      badge: "5% · México"
+    },
+    {
+      id: "nequi_co",
+      name: "Nequi / Bancolombia (Colombia)",
+      feePercent: 5,
+      feeFixed: 0,
+      instructions: "Transferencia local en Colombia con verificación inmediata.",
+      badge: "5% · Colombia"
+    },
+    {
+      id: "yape_pe",
+      name: "Yape / BCP / Interbank (Perú)",
+      feePercent: 5,
+      feeFixed: 0,
+      instructions: "Recepción rápida desde billeteras y bancos peruanos.",
+      badge: "5% · Perú"
     },
     {
       id: "paypal",
       name: "PayPal",
       feePercent: 5,
       feeFixed: 0,
-      instructions: "Envío seguro por PayPal con tarifa única del 5%.",
+      instructions: "Procesamiento seguro vía PayPal con tarifa única del 5%.",
       badge: "5% comisión"
-    },
-    {
-      id: "cash",
-      name: "Efectivo (Entrega personal)",
-      feePercent: 5,
-      feeFixed: 0,
-      instructions: "Coordinamos punto de entrega seguro según tu ciudad. Tarifa única del 5%.",
-      badge: "5% · Cita"
     }
   ],
 
-  // Países y monedas a las que tú envías el dinero al destinatario final
+  // Únicamente los 6 países habilitados: Colombia, Estados Unidos, Perú, España, Canadá y México
   destinations: [
-    {
-      code: "VE",
-      country: "Venezuela",
-      currency: "VES",
-      currencyName: "Bolívares",
-      ratePerUSD: 44.8, // 1 USD = X VES (ajusta a tu tasa real)
-      decimals: 2,
-      deliveryTime: "10 – 25 min",
-      payoutMethods: ["Pago Móvil", "Transferencia Bancaria (Banesco / Mercantil / BDV)"],
-      requiredFields: "Nombre completo, Cédula, Teléfono (Pago Móvil) o N° de cuenta y Banco"
-    },
     {
       code: "CO",
       country: "Colombia",
@@ -77,31 +90,53 @@ export const REMESA_CONFIG = {
       currencyName: "Pesos Colombianos",
       ratePerUSD: 4180,
       decimals: 0,
-      deliveryTime: "15 – 30 min",
-      payoutMethods: ["Nequi", "Daviplata", "Bancolombia", "Cuenta Bancaria"],
-      requiredFields: "Nombre completo, Cédula, N° de Nequi/Daviplata o Cuenta Bancolombia"
+      deliveryTime: "10 – 25 min",
+      payoutMethods: ["Nequi", "Daviplata", "Bancolombia", "Banco de Bogotá"],
+      requiredFields: "Nombre completo, Cédula, N° Nequi/Daviplata o Cuenta bancaria"
     },
     {
-      code: "DO",
-      country: "República Dominicana",
-      currency: "DOP",
-      currencyName: "Pesos Dominicanos",
-      ratePerUSD: 59.2,
+      code: "US",
+      country: "Estados Unidos",
+      currency: "USD",
+      currencyName: "Dólares Estadounidenses",
+      ratePerUSD: 1.0,
       decimals: 2,
-      deliveryTime: "15 – 40 min",
-      payoutMethods: ["Banreservas", "Banco Popular", "BHD León"],
-      requiredFields: "Nombre completo, Cédula, Banco y N° de cuenta"
+      deliveryTime: "10 – 20 min",
+      payoutMethods: ["Zelle", "Transferencia ACH", "Chase / Bank of America / Wells Fargo"],
+      requiredFields: "Nombre completo, Correo o teléfono Zelle, o N° de cuenta y Routing"
     },
     {
       code: "PE",
       country: "Perú",
       currency: "PEN",
-      currencyName: "Soles",
+      currencyName: "Soles Peruanos",
       ratePerUSD: 3.72,
       decimals: 2,
-      deliveryTime: "15 – 35 min",
+      deliveryTime: "15 – 30 min",
       payoutMethods: ["Yape", "Plin", "BCP", "Interbank", "BBVA"],
       requiredFields: "Nombre completo, DNI, N° Yape/Plin o Cuenta / CCI"
+    },
+    {
+      code: "ES",
+      country: "España",
+      currency: "EUR",
+      currencyName: "Euros",
+      ratePerUSD: 0.92,
+      decimals: 2,
+      deliveryTime: "15 – 35 min",
+      payoutMethods: ["Bizum", "Transferencia SEPA", "BBVA / Santander / CaixaBank"],
+      requiredFields: "Nombre completo, DNI/NIE, N° Bizum o IBAN europeo"
+    },
+    {
+      code: "CA",
+      country: "Canadá",
+      currency: "CAD",
+      currencyName: "Dólares Canadienses",
+      ratePerUSD: 1.38,
+      decimals: 2,
+      deliveryTime: "15 – 35 min",
+      payoutMethods: ["Interac e-Transfer", "RBC / TD / Scotiabank"],
+      requiredFields: "Nombre completo, Correo o teléfono registrado en Interac"
     },
     {
       code: "MX",
@@ -110,20 +145,9 @@ export const REMESA_CONFIG = {
       currencyName: "Pesos Mexicanos",
       ratePerUSD: 19.65,
       decimals: 2,
-      deliveryTime: "15 – 40 min",
-      payoutMethods: ["SPEI (CLABE)", "BBVA", "Banorte", "Mercado Pago"],
-      requiredFields: "Nombre completo, Banco y CLABE interbancaria (18 dígitos)"
-    },
-    {
-      code: "EC",
-      country: "Ecuador",
-      currency: "USD",
-      currencyName: "Dólares (USD)",
-      ratePerUSD: 0.96,
-      decimals: 2,
-      deliveryTime: "20 – 45 min",
-      payoutMethods: ["Banco Pichincha", "Banco Guayaquil", "Produbanco"],
-      requiredFields: "Nombre completo, Cédula, Tipo y N° de cuenta bancaria"
+      deliveryTime: "10 – 30 min",
+      payoutMethods: ["SPEI (CLABE)", "BBVA", "Banorte", "Santander", "Nu México"],
+      requiredFields: "Nombre completo, Banco destino y CLABE interbancaria (18 dígitos)"
     }
   ]
 };

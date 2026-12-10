@@ -17,6 +17,7 @@
 </head>
 
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
       <a href="#inicio" class="brand">
@@ -46,10 +47,10 @@
   <main>
     <section class="hero" id="inicio">
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1>Remesas Leo: conecta el exterior con tu familia en minutos.</h1>
+        <div class="hero-copy" data-reveal>
+          <h1>Transferencias internacionales seguras, ágiles y transparentes.</h1>
           <p class="hero-lead">
-            Recibo tu dinero desde Estados Unidos, Europa o cualquier país por Zelle, Binance, transferencia o efectivo. Aplico una tarifa única del 5% sin cobros ocultos y entrego el monto directo a tu destinatario en el país.
+            Operamos envíos directos entre Estados Unidos, España, Canadá, México, Colombia y Perú. Envía tus fondos mediante canales locales verificados con tarifa única del 5% y entrega garantizada a tu destinatario.
           </p>
 
           <div class="hero-trust-row">
@@ -84,7 +85,7 @@
           </div>
         </div>
 
-        <aside class="calc-card" aria-label="Calculadora de remesas">
+        <aside class="calc-card" data-reveal data-delay="120" aria-label="Calculadora de remesas">
           <div class="calc-header">
             <h2 class="calc-title">Calcula tu envío</h2>
             <span class="live-pill">
@@ -158,13 +159,13 @@
 
     <section class="section" id="como-funciona">
       <div class="container">
-        <div class="section-heading">
-          <h2>Así funciona tu envío paso a paso</h2>
-          <p>Un proceso transparente de principio a fin: sabes exactamente cuánto llega antes de transferir.</p>
+        <div class="section-heading" data-reveal>
+          <h2>Proceso operativo paso a paso</h2>
+          <p>Claridad absoluta desde la cotización hasta la entrega del comprobante oficial en destino.</p>
         </div>
 
         <div class="steps-rail">
-          <article class="step-panel">
+          <article class="step-panel" data-reveal data-delay="0">
             <div class="step-badge" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -172,11 +173,11 @@
                 <path d="M8 6h8M8 10h8M8 14h4M8 18h4" />
               </svg>
             </div>
-            <h3>1. Cotizas y llenas los datos</h3>
-            <p>Elige el monto, el país de destino y escribe los datos de la persona que va a recibir el dinero.</p>
+            <h3>1. Cotiza tu operación</h3>
+            <p>Selecciona el monto, tu método de envío y el país destino para conocer la tasa y el monto neto al instante.</p>
           </article>
 
-          <article class="step-panel">
+          <article class="step-panel" data-reveal data-delay="120">
             <div class="step-badge" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -185,12 +186,11 @@
                 <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
               </svg>
             </div>
-            <h3>2. Me envías el monto</h3>
-            <p>Te comparto la cuenta (Zelle, Binance, transferencia o efectivo) por WhatsApp y envías tu comprobante.
-            </p>
+            <h3>2. Realiza la transferencia</h3>
+            <p>Te asignamos la cuenta verificada (Zelle, Bizum, Interac, SPEI o transferencia) y validamos tu comprobante.</p>
           </article>
 
-          <article class="step-panel">
+          <article class="step-panel" data-reveal data-delay="240">
             <div class="step-badge" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -198,9 +198,8 @@
                 <path d="m9 11 3 3L22 4" />
               </svg>
             </div>
-            <h3>3. Entrego y te confirmo</h3>
-            <p>Realizo la transferencia al destinatario en el banco o billetera elegida y te mando el soporte de pago.
-            </p>
+            <h3>3. Entrega y respaldo</h3>
+            <p>Depositamos en el banco o billetera de tu destinatario y te enviamos el comprobante oficial de la operación.</p>
           </article>
         </div>
       </div>
@@ -208,12 +207,12 @@
 
     <section class="section" id="tasas" style="padding-top: 1rem;">
       <div class="container">
-        <div class="section-heading">
-          <h2>Tasas de hoy y países disponibles</h2>
-          <p>Consulta la tasa por cada dólar enviado y los métodos de entrega disponibles en cada destino.</p>
+        <div class="section-heading" data-reveal>
+          <h2>Tasas de hoy y corredores habilitados</h2>
+          <p>Consulta la tasa vigente por dólar y los métodos de entrega disponibles en nuestros 6 países.</p>
         </div>
 
-        <div class="rates-wrap">
+        <div class="rates-wrap" data-reveal data-delay="100">
           <table class="rates-table">
             <thead>
               <tr>
@@ -232,14 +231,13 @@
 
     <section class="section section-deep" id="solicitud">
       <div class="container">
-        <div class="section-heading">
-          <h2>Prepara tu solicitud de envío</h2>
-          <p>Completa los datos del remitente y del destinatario para generar tu código de orden y enviarlo por
-            WhatsApp.</p>
+        <div class="section-heading" data-reveal>
+          <h2>Prepara tu orden de envío</h2>
+          <p>Completa los datos del remitente y del destinatario para generar tu código de referencia y coordinar por WhatsApp.</p>
         </div>
 
         <div class="order-layout">
-          <form class="order-form-card" id="order-form" novalidate>
+          <form class="order-form-card" id="order-form" data-reveal novalidate>
             <div class="form-grid">
               <div class="form-field">
                 <label for="order-amount">Monto que envías (USD)</label>
@@ -277,8 +275,8 @@
               </div>
 
               <div class="form-field">
-                <label for="recipient-doc">Cédula / DNI / Documento</label>
-                <input id="recipient-doc" type="text" placeholder="Ej. V-18.452.901" required />
+                <label for="recipient-doc">Cédula / DNI / NIE / CURP</label>
+                <input id="recipient-doc" type="text" placeholder="Ej. 1020456789" required />
               </div>
 
               <div class="form-field">
@@ -294,7 +292,7 @@
               <div class="form-field full">
                 <label for="order-notes">Nota adicional (opcional)</label>
                 <textarea id="order-notes" rows="2"
-                  placeholder="Ej. Avisar cuando esté listo, es Pago Móvil del Banco de Venezuela."></textarea>
+                  placeholder="Ej. Confirmar al completar la transferencia a Nequi."></textarea>
                 <span class="form-hint" id="recipient-required-hint"></span>
               </div>
             </div>
@@ -302,7 +300,7 @@
             <div class="form-status" id="form-status" role="alert"></div>
           </form>
 
-          <aside class="summary-card" aria-label="Resumen de la orden">
+          <aside class="summary-card" data-reveal data-delay="120" aria-label="Resumen de la orden">
             <h3>Resumen de tu orden</h3>
             <div class="ref-box">
               <span>Referencia</span>
@@ -360,12 +358,12 @@
 
     <section class="section" id="preguntas">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading" data-reveal>
           <h2>Preguntas frecuentes</h2>
-          <p>Respuestas rápidas sobre tiempos, seguridad y métodos de pago.</p>
+          <p>Información clave sobre tiempos de acreditación, respaldo y canales autorizados.</p>
         </div>
 
-        <div class="faq-list" id="faq-list">
+        <div class="faq-list" id="faq-list" data-reveal data-delay="100">
           <div class="faq-item open">
             <button type="button" class="faq-trigger" aria-expanded="true">
               ¿Cuánto tarda en llegar el dinero a mi destinatario?
@@ -403,8 +401,7 @@
               </svg>
             </button>
             <div class="faq-body">
-              Puedes transferir por Zelle, Binance Pay / USDT, transferencia bancaria en EE. UU., PayPal o coordinar
-              entrega en efectivo según disponibilidad.
+              Aceptamos Zelle y transferencia ACH/Wire (Estados Unidos), Bizum y SEPA (España), Interac e-Transfer (Canadá), SPEI (México), Nequi/Bancolombia (Colombia), Yape/BCP (Perú) y PayPal.
             </div>
           </div>
 

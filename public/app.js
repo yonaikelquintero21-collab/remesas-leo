@@ -377,9 +377,48 @@ function bindEvents() {
   });
 }
 
+function initScrollEffects() {
+  const progress = document.getElementById("scroll-progress");
+  if (progress) {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progress.style.width = `${pct}%`;
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  const revealEls = document.querySelectorAll("[data-reveal]");
+  if (!revealEls.length) return;
+
+  if (typeof IntersectionObserver !== "function") {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const delay = Number(entry.target.dataset.delay || 0);
+        setTimeout(() => {
+          entry.target.classList.add("is-visible");
+        }, delay);
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+  );
+
+  revealEls.forEach((el) => observer.observe(el));
+}
+
 // Init
 populateSelects();
 renderPayoutMethods();
 renderRatesTable();
 syncUI(true);
 bindEvents();
+initScrollEffects();

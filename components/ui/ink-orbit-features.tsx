@@ -87,24 +87,24 @@ function parseTitle(s: string): { text: string; muted: boolean }[][] {
 /* --------------------------------------------------------------- defaults */
 
 const D_FEATURES: InkFeatures = {
-  tag: "Operación Internacional · Tarifa Fija 5%",
-  title: "Envíos desde el exterior\n*directo a tu gente*",
+  tag: "Corredor Internacional · Tarifa Única 5%",
+  title: "Envíos entre 6 países\n*con entrega garantizada*",
   collaboration: {
-    title: "Recepción internacional sin fronteras",
-    description: "Recibimos tu dinero desde Estados Unidos, Europa o Latinoamérica por Zelle, Binance USDT, transferencia bancaria o efectivo.",
+    title: "Recepción ágil en canales locales",
+    description: "Recibimos tus fondos desde Estados Unidos, España, Canadá, México, Colombia y Perú mediante Zelle, Bizum, Interac, SPEI o transferencia bancaria verificada.",
   },
   reports: {
-    title: "Entrega verificada · Comisión 5%",
-    description: "Aplicamos una tarifa única del 5% sobre el envío y transferimos el monto exacto a tu destinatario en minutos con soporte oficial.",
+    title: "Liquidación directa · Comisión 5%",
+    description: "Aplicamos una tarifa única del 5% y transferimos el monto exacto a tu destinatario en minutos con soporte oficial.",
   },
   integrations: {
-    title: "Canales de pago y entrega",
-    description: "Conectamos tus métodos de envío internacionales con los bancos y billeteras locales del país destino.",
-    tools: ["Zelle", "Binance", "Pago Móvil", "Nequi"],
+    title: "Red de bancos y billeteras",
+    description: "Conectamos los principales sistemas de pago de América y Europa para que tu dinero llegue sin intermediarios innecesarios.",
+    tools: ["Zelle", "Bizum", "Interac", "SPEI"],
   },
   insights: {
-    title: "Crecimiento y entregas semanales",
-    description: "Desliza el cursor sobre la gráfica para ver el volumen semanal de remesas completadas y proyecciones.",
+    title: "Rendimiento y entregas semanales",
+    description: "Desliza el cursor sobre la gráfica para consultar la evolución semanal de operaciones completadas.",
     values: [24, 29, 27, 35, 34, 42, 40, 48, 46, 55, 61, 68],
     forecastFrom: 8,
   },
@@ -330,11 +330,11 @@ function FlowCard({ brand, features, uid, reduced, inView }: { brand: string; fe
     return () => clearInterval(t)
   }, [reduced, inView])
   const team = [
-    { x: 58, y: 38, name: "Miami · Zelle $200" },
-    { x: 104, y: 22, name: "Madrid · Binance $150" },
-    { x: 150, y: 40, name: "Chile · Envío $100" },
-    { x: 46, y: 92, name: "Panamá · Transfer $300" },
-    { x: 146, y: 114, name: "Texas · Zelle $80" },
+    { x: 58, y: 38, name: "EE. UU. · Zelle $200" },
+    { x: 104, y: 22, name: "España · Bizum $150" },
+    { x: 150, y: 40, name: "Canadá · Interac $180" },
+    { x: 46, y: 92, name: "México · SPEI $250" },
+    { x: 146, y: 114, name: "Colombia · Nequi $120" },
   ]
   const L1 = "M117,67 C196,67 210,100 262,100"
   const L2 = "M117,73 C186,73 206,120 262,120"
