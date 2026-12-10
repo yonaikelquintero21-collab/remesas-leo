@@ -120,14 +120,13 @@ body {
   letter-spacing: -0.02em;
 }
 
-.brand-mark {
-  width: 36px;
-  height: 36px;
+.brand-logo {
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
-  background: var(--bg-deep);
-  color: var(--ink-on-deep);
-  display: grid;
-  place-items: center;
+  display: block;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(11, 40, 32, 0.16);
 }
 
 .nav-links {
