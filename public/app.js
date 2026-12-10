@@ -528,13 +528,75 @@ function initScrollEffects() {
   revealEls.forEach((el) => observer.observe(el));
 }
 
+function initIntroSplash() {
+  const splash = document.getElementById("intro-splash");
+  if (!splash) return;
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) {
+    splash.classList.add("done");
+    return;
+  }
+  const dismiss = () => splash.classList.add("done");
+  splash.addEventListener("click", dismiss, { once: true });
+  setTimeout(dismiss, 1050);
+}
+
+function initMouseEffects() {
+  const canHover = window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  if (!canHover || reduced) return;
+
+  const glow = document.getElementById("cursor-glow");
+  let targetX = -500;
+  let targetY = -500;
+  let currentX = -500;
+  let currentY = -500;
+  let rafId = null;
+
+  const tick = () => {
+    currentX += (targetX - currentX) * 0.16;
+    currentY += (targetY - currentY) * 0.16;
+    if (glow) {
+      glow.style.transform = `translate3d(${currentX - 220}px, ${currentY - 220}px, 0)`;
+    }
+    if (Math.abs(targetX - currentX) > 0.4 || Math.abs(targetY - currentY) > 0.4) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+    }
+  };
+
+  window.addEventListener(
+    "mousemove",
+    (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    },
+    { passive: true }
+  );
+
+  const cards = document.querySelectorAll(
+    ".calc-card, .step-panel, .security-card, .review-card, .contact-card, .order-form-card"
+  );
+  cards.forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
+  });
+}
+
 // Init
+initIntroSplash();
 populateSelects();
 renderPayoutMethods();
 renderRatesTable();
 syncUI(true);
 bindEvents();
 initScrollEffects();
+initMouseEffects();
 
 try {
   const savedLang = localStorage.getItem("nexoglobal_lang");
