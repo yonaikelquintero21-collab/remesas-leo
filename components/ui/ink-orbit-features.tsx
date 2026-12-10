@@ -114,7 +114,7 @@ const D_FEATURES: InkFeatures = {
 
 export default function InkOrbitFeatures({
   theme = "auto",
-  brand = "Remesas Leo",
+  brand = "NexoGlobal",
   tag = D_FEATURES.tag,
   title = D_FEATURES.title,
   collaboration,

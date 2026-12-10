@@ -4,11 +4,14 @@
  * métodos autorizados de recepción, países disponibles y tasas del día.
  */
 export const REMESA_CONFIG = {
-  brandName: "Remesas Leo",
+  brandName: "NexoGlobal",
   tagline: "Corredor internacional de remesas · Tarifa única del 5%",
-  // Número de WhatsApp con código de país, sin "+" ni espacios (ej: 13055550199)
+  // Número de WhatsApp y Teléfono con código de país, sin "+" ni espacios (ej: 13055550199)
   whatsappNumber: "13055550199",
-  scheduleText: "Lunes a Sábado · 8:00 a.m. – 8:00 p.m.",
+  contactPhoneDisplay: "+1 (305) 555-0199",
+  telegramHandle: "nexoglobal_oficial",
+  contactEmail: "soporte@nexoglobal.com",
+  scheduleText: "Lunes a Sábado · 8:00 a.m. – 8:00 p.m. (EST)",
   minAmountUSD: 10,
   maxAmountUSD: 5000,
   rateUpdatedLabel: "Tasas actualizadas hoy · Confirmación inmediata al enviar tu orden",

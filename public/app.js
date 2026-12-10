@@ -52,7 +52,13 @@ const els = {
   copySummaryBtn: document.getElementById("copy-summary-btn"),
   summarySchedule: document.getElementById("summary-schedule"),
   footerSchedule: document.getElementById("footer-schedule"),
-  faqItems: document.querySelectorAll(".faq-item")
+  faqItems: document.querySelectorAll(".faq-item"),
+  langSelect: document.getElementById("lang-select"),
+  contactPhoneLink: document.getElementById("contact-phone-link"),
+  contactPhoneText: document.getElementById("contact-phone-text"),
+  contactWhatsappLink: document.getElementById("contact-whatsapp-link"),
+  contactTelegramLink: document.getElementById("contact-telegram-link"),
+  contactTelegramText: document.getElementById("contact-telegram-text")
 };
 
 function generateOrderRef() {
@@ -104,6 +110,21 @@ function populateSelects() {
   els.calcUpdatedLabel.textContent = REMESA_CONFIG.rateUpdatedLabel;
   els.summarySchedule.textContent = `Horario de atención: ${REMESA_CONFIG.scheduleText}`;
   els.footerSchedule.textContent = REMESA_CONFIG.scheduleText;
+
+  // Direct contact channels
+  const cleanPhone = REMESA_CONFIG.whatsappNumber.replace(/\D/g, "");
+  if (els.contactPhoneLink && els.contactPhoneText) {
+    els.contactPhoneLink.href = `tel:+${cleanPhone}`;
+    els.contactPhoneText.textContent = REMESA_CONFIG.contactPhoneDisplay || `+${cleanPhone}`;
+  }
+  if (els.contactWhatsappLink) {
+    els.contactWhatsappLink.href = `https://wa.me/${cleanPhone}`;
+  }
+  if (els.contactTelegramLink && els.contactTelegramText && REMESA_CONFIG.telegramHandle) {
+    const handle = REMESA_CONFIG.telegramHandle.replace(/^@/, "");
+    els.contactTelegramLink.href = `https://t.me/${handle}`;
+    els.contactTelegramText.textContent = `@${handle} →`;
+  }
 
   // Methods
   const methodOptions = REMESA_CONFIG.incomingMethods
@@ -374,6 +395,53 @@ function bindEvents() {
       const isOpen = item.classList.toggle("open");
       trigger.setAttribute("aria-expanded", String(isOpen));
     });
+  });
+
+  // Language switcher (ES US default / EN US)
+  if (els.langSelect) {
+    els.langSelect.addEventListener("change", (e) => {
+      applyLanguage(e.target.value);
+    });
+  }
+}
+
+const I18N = {
+  "es-US": {
+    nav_how: "Cómo funciona",
+    nav_rates: "Tasas",
+    nav_security: "Seguridad",
+    nav_reviews: "Valoraciones",
+    nav_contact: "Contacto",
+    nav_cta: "Enviar dinero",
+    sec_title: "Seguridad y garantías en cada operación",
+    sec_sub: "Protocolos claros para que operes con total tranquilidad desde el primer envío.",
+    rev_title: "Clientes que ya confían en nosotros",
+    rev_sub: "Calificaciones verificadas de usuarios que envían dinero de forma regular entre nuestros 6 países.",
+    contact_title: "Canales directos de contacto",
+    contact_sub: "Escríbenos o llámanos directamente para cotizar, verificar una orden o resolver cualquier duda."
+  },
+  "en-US": {
+    nav_how: "How it works",
+    nav_rates: "Rates",
+    nav_security: "Security",
+    nav_reviews: "Reviews",
+    nav_contact: "Contact",
+    nav_cta: "Send money",
+    sec_title: "Security and guarantees on every transfer",
+    sec_sub: "Clear verification protocols so you can send money with complete peace of mind.",
+    rev_title: "Verified client reviews",
+    rev_sub: "Real ratings from customers sending money regularly across our 6 corridors.",
+    contact_title: "Direct support channels",
+    contact_sub: "Call or message us directly to get a quote, track an order, or ask any question."
+  }
+};
+
+function applyLanguage(lang) {
+  const dict = I18N[lang] || I18N["es-US"];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    if (dict[key]) el.textContent = dict[key];
   });
 }
 

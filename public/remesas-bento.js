@@ -319,7 +319,7 @@ function FlowCard({ features, uid, reduced, inView }) {
           h("rect", { x: "-4", y: "-4", width: "124", height: "52", rx: "8", fill: "none", stroke: "var(--ib-line)", className: reduced ? undefined : "ib-glow" }),
           h("rect", { width: "116", height: "44", rx: "6", className: "ib-node", style: { filter: "drop-shadow(0 6px 10px rgba(0,0,0,.08))" } }),
           h("g", { transform: "translate(13,14)", style: { color: "var(--ib-ink)" } }, h(Mark, { size: 16 })),
-          h("text", { x: "36", y: "26", fontSize: "8.5", letterSpacing: "1.2", fontWeight: "700", fill: "var(--ib-soft)", fontFamily: "var(--ib-sans)" }, "REMESAS LEO"),
+          h("text", { x: "36", y: "26", fontSize: "8.5", letterSpacing: "1.2", fontWeight: "700", fill: "var(--ib-soft)", fontFamily: "var(--ib-sans)" }, "NEXOGLOBAL"),
           h("path", { d: "M102 18l4 4-4 4", fill: "none", stroke: "var(--ib-muted)", strokeWidth: "1.3" })
         ),
         h(
