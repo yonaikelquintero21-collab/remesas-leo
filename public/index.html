@@ -53,8 +53,8 @@
     <section class="hero" id="inicio">
       <div class="container hero-grid">
         <div class="hero-copy" data-reveal>
-          <h1>Transferencias internacionales seguras, ágiles y transparentes.</h1>
-          <p class="hero-lead">
+          <h1 data-i18n="hero_title">Transferencias internacionales seguras, ágiles y transparentes.</h1>
+          <p class="hero-lead" data-i18n="hero_lead">
             Operamos envíos directos entre Estados Unidos, España, Canadá, México, Colombia y Perú. Envía tus fondos mediante canales locales verificados con tarifa única del 5% y entrega garantizada a tu destinatario.
           </p>
 
@@ -85,23 +85,23 @@
           </div>
 
           <div class="hero-cta-row">
-            <a href="#solicitud" class="btn btn-primary">Iniciar envío ahora</a>
-            <a href="#tasas" class="btn btn-outline">Ver tasas y países</a>
+            <a href="#solicitud" class="btn btn-primary" data-i18n="hero_cta_primary">Iniciar envío ahora</a>
+            <a href="#tasas" class="btn btn-outline" data-i18n="hero_cta_secondary">Ver tasas y países</a>
           </div>
         </div>
 
         <aside class="calc-card" data-reveal data-delay="120" aria-label="Calculadora de remesas">
           <div class="calc-header">
-            <h2 class="calc-title">Calcula tu envío</h2>
+            <h2 class="calc-title" data-i18n="calc_title">Calcula tu envío</h2>
             <span class="live-pill">
               <span class="live-dot" aria-hidden="true"></span>
-              Tasa del día
+              <span data-i18n="calc_live">Tasa del día</span>
             </span>
           </div>
 
           <div class="field-box">
             <div class="field-top">
-              <label class="field-label" for="calc-amount">Tú envías</label>
+              <label class="field-label" for="calc-amount" data-i18n="calc_send_label">Tú envías</label>
               <span class="field-label tabular" id="calc-limits">Mín. $10 · Máx. $5,000</span>
             </div>
             <div class="field-row">
@@ -119,13 +119,13 @@
           </div>
 
           <div class="calc-select-group">
-            <label for="calc-method">Cómo me envías el dinero</label>
+            <label for="calc-method" data-i18n="calc_method_label">Cómo envías el dinero</label>
             <select id="calc-method" class="full-select"></select>
           </div>
 
           <div class="field-box">
             <div class="field-top">
-              <span class="field-label">Tu destinatario recibe</span>
+              <span class="field-label" data-i18n="calc_receive_label">Tu destinatario recibe</span>
               <span class="field-label" id="calc-delivery-time">10 – 25 min</span>
             </div>
             <div class="field-row">
@@ -137,20 +137,20 @@
 
           <div class="calc-breakdown">
             <div class="breakdown-row">
-              <span>Tasa aplicada</span>
+              <span data-i18n="calc_rate_label">Tasa aplicada</span>
               <strong id="calc-rate-text">—</strong>
             </div>
             <div class="breakdown-row">
-              <span>Comisión del servicio (5%)</span>
+              <span data-i18n="calc_fee_label">Comisión del servicio (5%)</span>
               <strong id="calc-fee-text">$5.00 USD</strong>
             </div>
             <div class="breakdown-row">
-              <span>Monto neto convertido</span>
-              <strong id="calc-net-text">$100.00 USD</strong>
+              <span data-i18n="calc_net_label">Monto neto convertido</span>
+              <strong id="calc-net-text">$95.00 USD</strong>
             </div>
           </div>
 
-          <button type="button" id="calc-continue-btn" class="btn btn-primary" style="width: 100%;">
+          <button type="button" id="calc-continue-btn" class="btn btn-primary" style="width: 100%;" data-i18n="calc_continue">
             Continuar con este envío
           </button>
           <p class="calc-footnote" id="calc-updated-label"></p>
@@ -165,8 +165,8 @@
     <section class="section" id="como-funciona">
       <div class="container">
         <div class="section-heading" data-reveal>
-          <h2>Proceso operativo paso a paso</h2>
-          <p>Claridad absoluta desde la cotización hasta la entrega del comprobante oficial en destino.</p>
+          <h2 data-i18n="how_title">Proceso operativo paso a paso</h2>
+          <p data-i18n="how_sub">Claridad absoluta desde la cotización hasta la entrega del comprobante oficial en destino.</p>
         </div>
 
         <div class="steps-rail">
@@ -213,8 +213,8 @@
     <section class="section" id="tasas" style="padding-top: 1rem;">
       <div class="container">
         <div class="section-heading" data-reveal>
-          <h2>Tasas de hoy y corredores habilitados</h2>
-          <p>Consulta la tasa vigente por dólar y los métodos de entrega disponibles en nuestros 6 países.</p>
+          <h2 data-i18n="rates_title">Tasas de hoy y corredores habilitados</h2>
+          <p data-i18n="rates_sub">Consulta la tasa vigente por dólar y los métodos de entrega disponibles en nuestros 6 países.</p>
         </div>
 
         <div class="rates-wrap" data-reveal data-delay="100">
@@ -394,7 +394,7 @@
             </div>
             <div>
               <h3>Comprobante oficial bancario</h3>
-              <p>Cada remesa genera un código único de seguimiento (`REM-XXXX`) y recibe soporte oficial del banco o billetera apenas se completa.</p>
+              <p>Cada remesa genera un código único de seguimiento (<strong>REM-XXXX</strong>) y recibe soporte oficial del banco o billetera apenas se completa.</p>
             </div>
           </article>
 

@@ -1234,3 +1234,160 @@ select option {
     grid-template-columns: 1fr;
   }
 }
+
+.rate-action-cell {
+  text-align: right;
+}
+
+/* Mobile-first polish & bug fixes (<= 760px) */
+@media (max-width: 760px) {
+  .header-inner {
+    min-height: 62px;
+    gap: 0.75rem;
+  }
+
+  .brand {
+    font-size: 1.08rem;
+  }
+
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .lang-select {
+    padding: 0.38rem 1.6rem 0.38rem 0.65rem;
+    font-size: 0.78rem;
+  }
+
+  .nav-links {
+    top: 62px;
+  }
+
+  .hero {
+    padding: 2rem 0 2.75rem;
+  }
+
+  .hero-grid {
+    gap: 1.75rem;
+  }
+
+  .hero-lead {
+    font-size: 1rem;
+  }
+
+  .hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta-row .btn {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .calc-card {
+    padding: 1.15rem;
+  }
+
+  .amount-input {
+    font-size: 1.5rem;
+  }
+
+  .section {
+    padding: 3rem 0;
+  }
+
+  /* Responsive stacked cards for rates table (no horizontal overflow on phones) */
+  .rates-wrap {
+    overflow-x: visible;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  .rates-table {
+    min-width: 0;
+    display: block;
+  }
+
+  .rates-table thead {
+    display: none;
+  }
+
+  .rates-table tbody {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .rates-table tbody tr {
+    display: grid;
+    gap: 0.55rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.05rem;
+  }
+
+  .rates-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.2rem 0;
+    border-bottom: none;
+    text-align: right;
+  }
+
+  .rates-table td::before {
+    content: attr(data-label);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .rates-table td:first-child::before,
+  .rates-table td.rate-action-cell::before {
+    display: none;
+  }
+
+  .rates-table td:first-child {
+    justify-content: flex-start;
+    text-align: left;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rate-action-cell {
+    text-align: left;
+    padding-top: 0.45rem;
+  }
+
+  .rate-action-cell .btn {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  .order-form-card,
+  .summary-card,
+  .rating-banner {
+    padding: 1.25rem;
+  }
+
+  .rating-meta {
+    gap: 1.15rem;
+  }
+
+  /* Prevent iOS Safari zoom on input focus */
+  .form-field input,
+  .form-field select,
+  .form-field textarea,
+  .full-select {
+    font-size: 16px;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+}

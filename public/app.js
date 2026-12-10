@@ -156,7 +156,7 @@ function renderRatesTable() {
     .map(
       (d) => `
       <tr>
-        <td>
+        <td data-label="País destino">
           <div class="country-cell">
             <span class="country-code">${d.code}</span>
             <div>
@@ -165,10 +165,10 @@ function renderRatesTable() {
             </div>
           </div>
         </td>
-        <td class="rate-value tabular">${formatNumber(d.ratePerUSD, d.decimals)} ${d.currency}</td>
-        <td class="payout-tags">${d.payoutMethods.join(" · ")}</td>
-        <td class="tabular">${d.deliveryTime}</td>
-        <td style="text-align: right;">
+        <td class="rate-value tabular" data-label="Tasa (1 USD)">${formatNumber(d.ratePerUSD, d.decimals)} ${d.currency}</td>
+        <td class="payout-tags" data-label="Métodos de entrega">${d.payoutMethods.join(" · ")}</td>
+        <td class="tabular" data-label="Tiempo estimado">${d.deliveryTime}</td>
+        <td class="rate-action-cell">
           <button type="button" class="btn btn-outline btn-sm" data-pick-country="${d.code}">
             Enviar aquí
           </button>
@@ -413,6 +413,24 @@ const I18N = {
     nav_reviews: "Valoraciones",
     nav_contact: "Contacto",
     nav_cta: "Enviar dinero",
+    hero_title: "Transferencias internacionales seguras, ágiles y transparentes.",
+    hero_lead:
+      "Operamos envíos directos entre Estados Unidos, España, Canadá, México, Colombia y Perú. Envía tus fondos mediante canales locales verificados con tarifa única del 5% y entrega garantizada a tu destinatario.",
+    hero_cta_primary: "Iniciar envío ahora",
+    hero_cta_secondary: "Ver tasas y países",
+    calc_title: "Calcula tu envío",
+    calc_live: "Tasa del día",
+    calc_send_label: "Tú envías",
+    calc_method_label: "Cómo envías el dinero",
+    calc_receive_label: "Tu destinatario recibe",
+    calc_rate_label: "Tasa aplicada",
+    calc_fee_label: "Comisión del servicio (5%)",
+    calc_net_label: "Monto neto convertido",
+    calc_continue: "Continuar con este envío",
+    how_title: "Proceso operativo paso a paso",
+    how_sub: "Claridad absoluta desde la cotización hasta la entrega del comprobante oficial en destino.",
+    rates_title: "Tasas de hoy y corredores habilitados",
+    rates_sub: "Consulta la tasa vigente por dólar y los métodos de entrega disponibles en nuestros 6 países.",
     sec_title: "Seguridad y garantías en cada operación",
     sec_sub: "Protocolos claros para que operes con total tranquilidad desde el primer envío.",
     rev_title: "Clientes que ya confían en nosotros",
@@ -427,6 +445,24 @@ const I18N = {
     nav_reviews: "Reviews",
     nav_contact: "Contact",
     nav_cta: "Send money",
+    hero_title: "Safe, fast, and transparent international money transfers.",
+    hero_lead:
+      "We operate direct transfers across the United States, Spain, Canada, Mexico, Colombia, and Peru. Send via verified local channels with a flat 5% fee and guaranteed payout.",
+    hero_cta_primary: "Start transfer now",
+    hero_cta_secondary: "View rates & countries",
+    calc_title: "Calculate your transfer",
+    calc_live: "Today's rate",
+    calc_send_label: "You send",
+    calc_method_label: "How you pay",
+    calc_receive_label: "Recipient receives",
+    calc_rate_label: "Applied rate",
+    calc_fee_label: "Service fee (5%)",
+    calc_net_label: "Net converted amount",
+    calc_continue: "Continue with this transfer",
+    how_title: "How our transfer process works",
+    how_sub: "Full transparency from your instant quote to the official payout receipt.",
+    rates_title: "Today's rates & active corridors",
+    rates_sub: "Check live rates per USD and payout methods across all 6 countries.",
     sec_title: "Security and guarantees on every transfer",
     sec_sub: "Clear verification protocols so you can send money with complete peace of mind.",
     rev_title: "Verified client reviews",
@@ -437,8 +473,13 @@ const I18N = {
 };
 
 function applyLanguage(lang) {
-  const dict = I18N[lang] || I18N["es-US"];
-  document.documentElement.lang = lang;
+  const normalized = I18N[lang] ? lang : "es-US";
+  const dict = I18N[normalized];
+  document.documentElement.lang = normalized;
+  if (els.langSelect) els.langSelect.value = normalized;
+  try {
+    localStorage.setItem("nexoglobal_lang", normalized);
+  } catch {}
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
     if (dict[key]) el.textContent = dict[key];
@@ -490,3 +531,10 @@ renderRatesTable();
 syncUI(true);
 bindEvents();
 initScrollEffects();
+
+try {
+  const savedLang = localStorage.getItem("nexoglobal_lang");
+  if (savedLang && I18N[savedLang]) {
+    applyLanguage(savedLang);
+  }
+} catch {}
