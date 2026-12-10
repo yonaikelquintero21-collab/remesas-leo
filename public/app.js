@@ -413,7 +413,7 @@ const I18N = {
     nav_reviews: "Valoraciones",
     nav_contact: "Contacto",
     nav_cta: "Enviar dinero",
-    hero_title: "Transferencias internacionales seguras, ágiles y transparentes.",
+    hero_title: "Envíos globales seguros y directos.",
     hero_lead:
       "Operamos envíos directos hacia Colombia, Venezuela, Estados Unidos, Perú, España, Canadá y México. Envía tus fondos mediante canales locales verificados con tarifa única del 5% y entrega garantizada a tu destinatario.",
     hero_cta_primary: "Iniciar envío ahora",
@@ -445,7 +445,7 @@ const I18N = {
     nav_reviews: "Reviews",
     nav_contact: "Contact",
     nav_cta: "Send money",
-    hero_title: "Safe, fast, and transparent international money transfers.",
+    hero_title: "Global transfers, safe and direct.",
     hero_lead:
       "We operate direct transfers to Colombia, Venezuela, the United States, Peru, Spain, Canada, and Mexico. Send via verified local channels with a flat 5% fee and guaranteed payout.",
     hero_cta_primary: "Start transfer now",

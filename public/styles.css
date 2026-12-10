@@ -266,11 +266,12 @@ body {
 
 .hero-copy h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4.3vw, 3.6rem);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-  margin: 0 0 1.25rem;
-  color: var(--ink-primary);
+  font-size: clamp(2.2rem, 4.4vw, 3.55rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  margin: 0 0 1.15rem;
+  color: #FFFFFF;
   text-wrap: balance;
 }
 
@@ -1281,12 +1282,18 @@ select option {
     height: 32px;
   }
 
+  .hero-copy h1 {
+    font-size: clamp(1.9rem, 8.2vw, 2.4rem);
+    line-height: 1.05;
+  }
+
   .lang-globe {
-    display: none;
+    margin-left: 0.3rem;
+    margin-right: 0.1rem;
   }
 
   .lang-btn {
-    padding: 0.3rem 0.52rem;
+    padding: 0.28rem 0.5rem;
     font-size: 0.72rem;
   }
 
