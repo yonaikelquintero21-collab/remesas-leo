@@ -529,16 +529,37 @@ function initScrollEffects() {
 }
 
 function initIntroSplash() {
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+  window.scrollTo(0, 0);
+
   const splash = document.getElementById("intro-splash");
-  if (!splash) return;
+  const markReady = () => {
+    document.body.classList.add("intro-ready");
+  };
+
+  if (!splash) {
+    markReady();
+    return;
+  }
+
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   if (reduced) {
     splash.classList.add("done");
+    markReady();
     return;
   }
-  const dismiss = () => splash.classList.add("done");
+
+  const dismiss = () => {
+    splash.classList.add("done");
+    requestAnimationFrame(() => {
+      setTimeout(markReady, 140);
+    });
+  };
+
   splash.addEventListener("click", dismiss, { once: true });
-  setTimeout(dismiss, 1050);
+  setTimeout(dismiss, 980);
 }
 
 function initMouseEffects() {
