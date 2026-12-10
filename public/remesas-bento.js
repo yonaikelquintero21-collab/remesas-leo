@@ -526,7 +526,7 @@ function RemesasBento() {
 
   return h(
     "div",
-    { className: "ib-root", "data-theme": "light" },
+    { className: "ib-root", "data-theme": "dark" },
     h("style", null, IB_CSS),
     h(
       "div",
@@ -552,7 +552,7 @@ function RemesasBento() {
 }
 
 const IB_CSS = `
-.ib-root{--ib-page:#EDF1EC;--ib-hatch:rgba(11,40,32,.06);--ib-paper:#fbfcfb;--ib-card:#f3f6f4;--ib-raise:#ffffff;--ib-ink:#0B2820;--ib-soft:#25493E;--ib-muted:#546A62;--ib-faint:#0E8A5B;--ib-line:#DCE3DC;--ib-line-strong:#C2CEC3;--ib-bracket:#0E8A5B;--ib-inv:#0B2820;--ib-inv-ink:#F4F7F5;--ib-shadow:0 2px 8px rgba(11,40,32,.05),0 14px 30px -12px rgba(11,40,32,.12);--ib-sans:"Albert Sans",system-ui,sans-serif;--ib-mono:"JetBrains Mono",ui-monospace,monospace;position:relative;width:100%;box-sizing:border-box;background-color:var(--ib-page);background-image:repeating-linear-gradient(135deg,var(--ib-hatch) 0 1px,transparent 1px 10px);color:var(--ib-ink);font-family:var(--ib-sans);font-size:15px;line-height:1.5;padding:42px clamp(10px,2.4vw,28px)}
+.ib-root{--ib-page:#070809;--ib-hatch:rgba(255,255,255,.045);--ib-paper:#0D0F12;--ib-card:#13161B;--ib-raise:#181C22;--ib-ink:#F4F5F6;--ib-soft:#C9D0D8;--ib-muted:#8C95A0;--ib-faint:#34D399;--ib-line:rgba(255,255,255,.09);--ib-line-strong:rgba(255,255,255,.18);--ib-bracket:#10B981;--ib-inv:#F4F5F6;--ib-inv-ink:#070809;--ib-shadow:0 2px 10px rgba(0,0,0,.45),0 14px 32px -12px rgba(0,0,0,.75);--ib-sans:"Albert Sans",system-ui,sans-serif;--ib-mono:"JetBrains Mono",ui-monospace,monospace;position:relative;width:100%;box-sizing:border-box;background-color:var(--ib-page);background-image:repeating-linear-gradient(135deg,var(--ib-hatch) 0 1px,transparent 1px 10px);color:var(--ib-ink);font-family:var(--ib-sans);font-size:15px;line-height:1.5;padding:42px clamp(10px,2.4vw,28px)}
 .ib-root :where(*){box-sizing:border-box}
 .ib-root :where(svg){display:block;max-width:none;flex:none}
 .ib-root :where(h2,h3,p){margin:0;padding:0;font-size:inherit;font-weight:inherit}
@@ -561,7 +561,7 @@ const IB_CSS = `
 .ib-reveal{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .ib-reveal[data-in="true"]{opacity:1;transform:none}
 .ib-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-bottom:clamp(28px,4.5cqw,48px)}
-.ib-tag{display:inline-block;padding:5px 12px;font-size:12px;font-weight:600;letter-spacing:.02em;color:#075235;background:#E1F4EC;border:1px solid #B5E4D0;border-radius:999px}
+.ib-tag{display:inline-block;padding:5px 12px;font-size:12px;font-weight:600;letter-spacing:.02em;color:#6EE7B7;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.35);border-radius:999px}
 .ib-h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(28px,4.2cqw,44px);line-height:1.08;letter-spacing:-.025em;font-weight:700}
 .ib-h2>span{display:block}
 .ib-muted{color:var(--ib-faint)}
